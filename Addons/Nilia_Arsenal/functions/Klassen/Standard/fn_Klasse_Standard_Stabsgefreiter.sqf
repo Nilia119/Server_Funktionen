@@ -18,7 +18,8 @@
 //		#include "Klassen\Standard\Stabsgefreiter.hpp"
 //
 
-[
+// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
+missionNamespace getVariable ["Nilia_DB_Klasse_Standard_4", [
     "arifle_MSBS65_UBS_F","arifle_MSBS65_UBS_sand_F","arifle_MSBS65_UBS_black_F","arifle_MSBS65_UBS_camo_F",
     "JCA_arifle_HK433_short_black_F","JCA_arifle_HK433_short_olive_F","JCA_arifle_HK433_short_sand_F",
     "rhs_weap_ak105_npz","rhs_weap_ak105_zenitco01_b33","rhs_weap_ak104","rhs_weap_ak104_zenitco01",
@@ -28,4 +29,4 @@
     "arifle_Mk20C_plain_F",
     "arifle_Mk20_plain_F",
     "hlc_rifle_g3a3vris"
-]
+]]

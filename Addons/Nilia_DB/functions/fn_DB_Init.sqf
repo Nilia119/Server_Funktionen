@@ -14,7 +14,21 @@
 //		[this] call Nilia_fnc_DB_registerPlayer;
 //
 //
+// 0. Client: Rang aus dem Portal holen, sobald der Spieler da ist (Antwort: Nilia_fnc_DB_ArsenalAntwort).
+//    Beim Öffnen des Arsenals wird Rang und Spieler-Items noch einmal frisch gelesen.
+if (hasInterface) then {
+	[] spawn {
+		waitUntil { uiSleep 1; !isNull player && { getPlayerUID player != "" } };
+		[player, "start", false] remoteExec ["Nilia_fnc_DB_ArsenalAnfrage", 2];
+	};
+};
+
 if (!isServer) exitWith {};
+
+// Tabellen-Präfix der Arma-DB (NocoDB) und Protokollname, an einer Stelle für alle Nilia_DB-Funktionen
+Nilia_DB_Prefix = "nc_0p18___EuDef_";
+Nilia_DB_Protokoll = "SQL_PROTOCOL";
+Nilia_DB_Bereit = false;
 
 // 1. Prüfen, ob die extDB3-DLL geladen ist
 if !(("extDB3" callExtension "9:VERSION") isEqualTo "") then {
@@ -36,12 +50,20 @@ if (("extDB3" callExtension "9:LOCK_STATUS") isEqualTo "[0]") then {
 
 	// Setup aus Sicherheitsgründen sperren
 	"extDB3" callExtension "9:LOCK";
+	Nilia_DB_Bereit = (_resDB isEqualTo "[1]") && { _resProto isEqualTo "[1]" };
 	diag_log "[Paul] Datenbankverbindung erfolgreich über Nilia_DB initialisiert.";
 	} else {
+		// Auf dem Dedicated Server bleibt extDB3 über Missionswechsel geladen: Verbindung und Protokoll gibt es schon
+		Nilia_DB_Bereit = true;
 		diag_log "[Paul] extDB3 war bereits initialisiert und gesperrt.";
 	};
 	} else {
 		diag_log "[Paul] Hinweis: extDB3 DLL nicht gefunden (Singleplayer ohne DB-Mod).";
+};
+
+// 2b. Waffenklassen aus dem Portal laden (Portal › Adminpanel › Missionen › Arsenal), gehen an alle Clients
+if (Nilia_DB_Bereit) then {
+	[] spawn Nilia_fnc_DB_LadeWaffenklassen;
 };
 
 // 3. EventHandler für verbindende Spieler im Multiplayer

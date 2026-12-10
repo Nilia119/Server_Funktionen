@@ -17,6 +17,7 @@
 //	Example:
 //		#include "Klassen\Standard\Stabskorporal.hpp"
 //
-[
+// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
+missionNamespace getVariable ["Nilia_DB_Klasse_Kompakt1_7", [
 	"hlc_smg_9mmar","arifle_TRG20_F"
-]
+]]

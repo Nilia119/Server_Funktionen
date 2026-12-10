@@ -24,16 +24,17 @@ if (("extDB3" callExtension "9:VERSION") isEqualTo "") exitWith {
 		diag_log "[Paul] Warnung: extDB3 nicht geladen.";
 	};
 
-// HIER DEN PROTOKOLLNAMEN AUS DEINEM VERBINDUNGS-SKRIPT EINTRAGEN:
-private _protocol = "SQL_PROTOCOL";
+// Protokoll und Tabellen-Präfix kommen aus Nilia_fnc_DB_Init
+private _protocol = missionNamespace getVariable ["Nilia_DB_Protokoll", "SQL_PROTOCOL"];
+private _users = format ["%1Nutzer", missionNamespace getVariable ["Nilia_DB_Prefix", "nc_0p18___EuDef_"]];
 
 // Sonderzeichen wie [ ] " . bleiben erhalten! Nur ' und \ werden für MySQL sicher maskiert:
 private _sqlSafeName = (_name regexReplace ["\\", "\\\\"]) regexReplace ["'", "''"];
 
 // 1. Prüfen, ob Spieler existiert und gleichzeitig das alte 'Letzter_Login' abrufen
 private _checkQuery = format [
-		"0:%1:SELECT ID, DATE_FORMAT(Letzter_Login, '%%d.%%m.%%Y %%H:%%i') FROM nc_0p18___EuDef_Nutzer WHERE SteamID = '%2' LIMIT 1",
-				_protocol, _uid
+		"0:%1:SELECT ID, DATE_FORMAT(Letzter_Login, '%%d.%%m.%%Y %%H:%%i') FROM %3 WHERE SteamID = '%2' LIMIT 1",
+				_protocol, _uid, _users
 ];
 private _rawResult = "extDB3" callExtension _checkQuery;
 private _result = parseSimpleArray _rawResult;
@@ -48,8 +49,8 @@ if ((_result select 0) isEqualTo 1) then {
 
 		// Name, Letzter_Login UND updated_at mit Datum + Uhrzeit aktualisieren
 		private _updateQuery = format [
-				"1:%1:UPDATE nc_0p18___EuDef_Nutzer SET Name = '%2', Letzter_Login = NOW(), updated_at = NOW() WHERE SteamID = '%3'",
-						_protocol, _sqlSafeName, _uid
+				"1:%1:UPDATE %4 SET Name = '%2', Letzter_Login = NOW(), updated_at = NOW() WHERE SteamID = '%3'",
+						_protocol, _sqlSafeName, _uid, _users
 		];
 		"extDB3" callExtension _updateQuery;
 
@@ -58,10 +59,11 @@ if ((_result select 0) isEqualTo 1) then {
 						_name, _lastLogin
 		];
 	} else {
-		// Neuer Spieler: Datensatz anlegen inkl. created_at und updated_at mit Datum + Uhrzeit
+		// Neuer Spieler: Datensatz anlegen inkl. created_at und updated_at mit Datum + Uhrzeit.
+		// INSERT IGNORE, weil die SteamID nach „Tabellen einrichten“ im Portal eindeutig ist; Rang und Rang_Zahl schreibt nur das Portal.
 		private _insertQuery = format [
-				"1:%1:INSERT INTO nc_0p18___EuDef_Nutzer (SteamID, Name, Erstellt_von, Letzter_Login, created_at) VALUES ('%2', '%3', 'Server-Paul', NOW(), NOW())",
-						_protocol, _uid, _sqlSafeName
+				"1:%1:INSERT IGNORE INTO %4 (SteamID, Name, Erstellt_von, Letzter_Login, created_at) VALUES ('%2', '%3', 'Server-Paul', NOW(), NOW())",
+						_protocol, _uid, _sqlSafeName, _users
 		];
 		"extDB3" callExtension _insertQuery;
 

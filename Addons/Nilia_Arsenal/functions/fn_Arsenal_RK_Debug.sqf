@@ -68,6 +68,7 @@ _obj addAction [
                         params ["_target", "_caller"];
                 _caller setVariable ["Nilia_Klasse", nil];
                 _caller setVariable ["Nilia_Rang", nil];
+                _caller setVariable ["Nilia_Rang_Debug", nil];
                 _caller setVariable ["Nilia_Waffenklasse", nil];
                 systemChat "Du hast deine Klasse, Rang und Waffenklasse erfolgreich zurückgesetzt. Bitte lade ein Standardloadout an der Fahne, damit alles wieder korrekt funktioniert!";
                 },
@@ -88,6 +89,7 @@ _obj addAction [
                 {
                         params ["_target", "_caller", "_actionId", "_rangWert"];
                 _caller setVariable ["Nilia_Rang", _rangWert];
+                _caller setVariable ["Nilia_Rang_Debug", true]; // Arsenal überschreibt den Rang dann nicht mit dem aus dem Portal
                 systemChat format ["Rang auf %1 gesetzt", _rangWert];
                 },
                 _i // Übergabe des Rangs

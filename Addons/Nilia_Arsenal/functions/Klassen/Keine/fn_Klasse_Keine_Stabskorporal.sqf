@@ -18,8 +18,9 @@
 //		#include "Klassen\Keine\Stabskorporal.hpp"
 //
 
-[
+// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
+missionNamespace getVariable ["Nilia_DB_Klasse_Keine_7", [
     "WBK_Katana",
     "Knife_m3",
     "Sashka_Russian"
-]
+]]

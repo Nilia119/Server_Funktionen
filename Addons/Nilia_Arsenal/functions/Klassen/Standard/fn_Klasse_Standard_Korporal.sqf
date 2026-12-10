@@ -18,10 +18,11 @@
 //		#include "Klassen\Standard\Korporal.hpp"
 //
 
-[
+// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
+missionNamespace getVariable ["Nilia_DB_Klasse_Standard_6", [
     "arifle_MX_Black_F","arifle_MX_F","arifle_MX_khk_F","hlc_rifle_G36MLIC",
     "hlc_rifle_falosw",
     "arifle_AK12_F","arifle_AK12_lush_F","arifle_AK12_arid_F",
     "CUP_arifle_CZ805_A2",
     "CUP_Famas_F1_Rail","CUP_Famas_F1_Rail_Arid","CUP_Famas_F1_Rail_Wood"
-]
+]]

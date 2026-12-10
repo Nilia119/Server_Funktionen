@@ -9,6 +9,10 @@ class CfgFunctions {
 			class DB_Init { postInit = 1; };
 			class DB_RegisterPlayer {};
 			class DB_ShowWelcome {};
+			class DB_Query {};
+			class DB_LadeWaffenklassen {};
+			class DB_ArsenalAnfrage {};
+			class DB_ArsenalAntwort {};
 		};
 
 	};

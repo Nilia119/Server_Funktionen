@@ -18,9 +18,10 @@
 //		#include "Klassen\Standard\Stabskorporal.hpp"
 //
 
-[
+// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
+missionNamespace getVariable ["Nilia_DB_Klasse_Standard_7", [
     "hlc_rifle_bcmblackjack",
     "hlc_rifle_ACR68_Carb_black","hlc_rifle_ACR68_Carb_green","hlc_rifle_ACR68_Carb_tan",
     "arifle_ARX_blk_F"
 
-]
+]]

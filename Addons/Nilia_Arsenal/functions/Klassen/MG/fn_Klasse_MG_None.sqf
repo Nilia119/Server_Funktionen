@@ -17,10 +17,11 @@
 //	Example:
 //		#include "Klassen\Standard\None.hpp"
 //
+// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
 private _baseItems =
-[
+missionNamespace getVariable ["Nilia_DB_Klasse_MG_0", [
         "hlc_m249_pip3","LMG_Mk200_F"
-];
+]];
 
 // MissionNamespace Items anhängen
 private _MnsItems = missionNamespace getVariable ["Nilia_MNS_MG", []];

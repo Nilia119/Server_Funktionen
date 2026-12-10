@@ -31,6 +31,7 @@ class CfgFunctions {
             class Arsenal_Debug_Klasse {};
             class Arsenal_RK_Debug {};
             class Arsenal_setGlobalRang {};
+            class Arsenal_RangAusDB {};
 
         };
         class Nilia_Arsenal_Server_Functions_Klassen {

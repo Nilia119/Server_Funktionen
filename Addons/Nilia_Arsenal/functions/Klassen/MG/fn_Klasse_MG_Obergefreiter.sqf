@@ -17,6 +17,7 @@
 //	Example:
 //		#include "Klassen\Standard\Obergefreiter.hpp"
 //
-[
+// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
+missionNamespace getVariable ["Nilia_DB_Klasse_MG_2", [
         "hlc_lmg_MG3KWS_b","hlc_lmg_MG3KWS_g","LMG_Mk200_black_F","hlc_lmg_MG3KWS"
-]
+]]

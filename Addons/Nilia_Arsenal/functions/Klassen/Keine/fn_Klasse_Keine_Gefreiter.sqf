@@ -17,11 +17,12 @@
 //	Example:
 //		#include "Klassen\Keine\Gefreiter.hpp"
 //
-[
+// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
+missionNamespace getVariable ["Nilia_DB_Klasse_Keine_1", [
     "EUFOR_Vest_TacVest_Fleck1","EUFOR_Vest_Carrier_1_Fleck1","EUFOR_Vest_Carrier_2_Fleck1","EUFOR_Vest_Carrier_3_Fleck1",
     "EUFOR_Helmets_PASGT_Fleck","EUFOR_Helmets_PASGT_Multi","EUFOR_Helmets_PASGT_Schnee","EUFOR_Helmets_PASGT_Tropen",
     "EUFOR_Helmets_HelmetB_Light_Fleck","EUFOR_Helmets_HelmetB_Light_Multi","EUFOR_Helmets_HelmetB_Light_Schnee","EUFOR_Helmets_HelmetB_Light_TropenD",
     "EUFOR_Helmets_HelmetB_Spec_Fleck","EUFOR_Helmets_HelmetB_Spec_Multi","EUFOR_Helmets_HelmetB_Spec_Schnee","EUFOR_Helmets_HelmetB_Spec_TropenD",
 	"EUFOR_Uniforms_Uniform_I_Fleck","EUFOR_Uniforms_Uniform_I_TropenD","EUFOR_Uniforms_Uniform_I_Multi","EUFOR_Uniforms_Uniform_I_Schnee",
     "hlc_pistol_Mk25","crow_x26_blk_yellow"
-]
+]]

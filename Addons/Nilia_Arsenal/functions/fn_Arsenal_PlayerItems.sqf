@@ -1,35 +1,68 @@
 //
-//	Author: [EuDef] Nilia
+//	Author: [EuDef] Nilia | Portal-Anbindung
 //
 //	Description:
-//		Script enthält Spielerspezifische Items
-//
+//		Spielerspezifische Items. Kommen aus der Arma-DB (Tabelle Arsenal_Spieler): von Hand im Portal vergeben
+//		oder im Punkteshop gekauft. Je Zeile gilt genau eine Variante:
+//		  Alle = 1                → in jeder Waffenklasse
+//		  Nur_Waffenklassen       → nur in diesen Waffenklassen (Komma-Liste, z. B. „Kompakt1,Kompakt2“)
+//		  Ausser_Waffenklassen    → in allen außer diesen
+//		  nichts davon gesetzt    → wie Alle
+//		Maßgeblich ist die Waffenklasse der gewählten Rolle (Nilia_Waffenklasse, gesetzt beim Laden des Loadouts).
+//		Setzt die Mission Nilia_MNS_PlayerItemsIgnore = true (oder 1), gelten nur Zeilen mit Immer_erlaubt = 1.
+//		Ohne Datenbank (Editor, Einzelspieler ohne extDB3) gibt es nur die Grundausstattung unten.
 //
 //	Parameter(s):
-//                  0: Name des zu Prüfenden Spielers
+//		0: OBJECT - Spieler
+//		1: BOOL   - Zeilen kommen aus der Datenbank (sonst Rückfall)
+//		2: ARRAY  - Zeilen [Klassenname, Alle, Nur_Waffenklassen, Ausser_Waffenklassen, Immer_erlaubt]
 //
 //	Returns:
-//		Array/Text
+//		nichts, setzt Nilia_SpielerItems am Spieler
 //
 //	Example:
-//		[] call Nilia_fnc_Arsenal_PlayerItems
-//		[player] call Nilia_fnc_Arsenal_Playeritems
+//		[player, true, _zeilen] call Nilia_fnc_Arsenal_Playeritems
 
-params [["_unit", objNull, [objNull]]];
-private _uid = getPlayerUID _unit;
-private _items = [];
+params [["_unit", objNull, [objNull]], ["_ausDB", false, [false]], ["_zeilen", [], [[]]]];
+private _items = ["itemCompass"];
 
-switch (_uid) do {
-    case "_SP_PLAYER_": {systemChat "Hey, Singelplayer Nilia, du hast eigene Items!"; _items = ["hlc_wp_M16A1", "itemCompass"];};
-    case "76561198088210593": {systemChat "Hey, Nilia, du hast eigene Items!"; _items = ["hlc_wp_M16A1", "CUP_arifle_AK108_railed", "CUP_arifle_AK108_GL_railed"];};
-    case "76561198320063927": {systemChat "Hey, Juggernaut, du hast eigene Items!"; _items = ["itemCompass"];};
-    case "76561199107750287": {systemChat "Hey, Benedikt, du hast eigene Items!"; _items = ["CUP_arifle_HK417_12", "rhs_weap_MP44", "hlc_rifle_G36TAC", "rhs_tr8_periscope", "40xtra_nade_throw_stone", "rhsgref_30Rnd_792x33_SmE_StG"];};
-    case "76561198242677538": {systemChat "Hey, Pluto, du hast eigene Items!"; _items = ["rhs_weap_m72a7", "itemCompass"];};
-    case "76561198246422814": {systemChat "Hey, Sam, du hast eigene Items!"; _items = ["CUP_hgun_TaurusTracker455_gold", "CUP_6Rnd_45ACP_M", "CUP_H_C_MAGA_01"];};
-    case "76561198273615054": {systemChat "Hey, Kevin, du hast eigene Items!"; _items = ["Arifle_min_rf_ash_12", "20Rnd_min_rf_127x55_Mag", "MMG_02_black_F", "MMG_02_sand_F", "LMG_Mk200_F", "LMG_Mk200_black_F", "hlc_optic_ATACR", "CUP_optic_ACOG_TA648_308_RDS_black", "optic_DMS_weathered_Kir_F"];};
-    case "76561198840999766": {systemChat "Hey, Scholle, du hast eigene Items!"; _items = ["rhs_weap_m1garand_sa43", "HLC_Rifle_g3ka4_GL", "optic_Nightstalker"];};
+if (_ausDB) then {
+	private _ignorieren = missionNamespace getVariable ["Nilia_MNS_PlayerItemsIgnore", false];
+	if (_ignorieren isEqualType 0) then { _ignorieren = _ignorieren != 0; };
+	if !(_ignorieren isEqualType true) then { _ignorieren = false; };
 
-    default {systemChat "Keine Eigenen Items"; _items = ["itemCompass"];};
+	private _waffenklasse = toLower (_unit getVariable ["Nilia_Waffenklasse", ""]);
+	private _zahl = { if (_this isEqualType "") then { parseNumber _this } else { _this } };
+	private _liste = { (toLower _this) splitString ", ;" };
+	private _anzahl = 0;
+
+	{
+		_x params [["_klassenname", ""], ["_alle", 0], ["_nur", ""], ["_ausser", ""], ["_immer", 0]];
+		private _erlaubt = (_immer call _zahl) isEqualTo 1 || { !_ignorieren };
+		if (_erlaubt && { _klassenname isEqualType "" } && { _klassenname != "" }) then {
+			private _nurListe = if (_nur isEqualType "") then { _nur call _liste } else { [] };
+			private _ausserListe = if (_ausser isEqualType "") then { _ausser call _liste } else { [] };
+			private _passt = switch (true) do {
+				case ((_alle call _zahl) isEqualTo 1): { true };
+				case !(_nurListe isEqualTo []): { _waffenklasse in _nurListe };
+				case !(_ausserListe isEqualTo []): { !(_waffenklasse in _ausserListe) };
+				default { true };
+			};
+			if (_passt) then {
+				_items pushBackUnique _klassenname;
+				_anzahl = _anzahl + 1;
+			};
+		};
+	} forEach _zeilen;
+
+	if (_anzahl > 0) then {
+		systemChat format ["Du hast %1 eigene Items aus dem Portal.", _anzahl];
+	};
+} else {
+	// Rückfall ohne Datenbank: Testeintrag für den Editor bzw. Einzelspieler
+	if (getPlayerUID _unit isEqualTo "_SP_PLAYER_") then {
+		_items = ["hlc_wp_M16A1", "itemCompass"];
+	};
 };
 
 _unit setVariable ["Nilia_SpielerItems", _items];
