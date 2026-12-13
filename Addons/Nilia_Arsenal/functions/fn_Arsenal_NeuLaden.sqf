@@ -2,8 +2,9 @@
 //	Author: [EuDef] Nilia | Arsenal-Cache
 //
 //	Description:
-//		Client, Aktion "Arsenal neu laden" an der Fahne: holt Rang und Spieler-Items frisch aus der Datenbank
-//		(Nilia_fnc_DB_ArsenalAnfrage), liest alle Bausteine neu ein und baut das Arsenal neu.
+//		Client, Mausrad-Aktion "Arsenal neu laden" an der Loadout-Fahne (Nilia_fnc_Loadout): holt Rang und
+//		Spieler-Items frisch aus der Datenbank (Nilia_fnc_DB_ArsenalAnfrage), baut die HashMap der
+//		DB-Waffenklassen und alle Bausteine neu und baut das Arsenal neu.
 //		Das ist neben dem Join der einzige Weg, wie Käufe im Punkteshop und Rang-Änderungen im Portal
 //		ins Arsenal kommen.
 //
@@ -34,10 +35,20 @@ missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", diag_tickTime + 15];
 		uiSleep 0.1;
 		((missionNamespace getVariable ["Nilia_DB_ArsenalAntwort", []]) param [0, ""]) isEqualTo _id || { diag_tickTime > _bis }
 	};
-	if !(((missionNamespace getVariable ["Nilia_DB_ArsenalAntwort", []]) param [0, ""]) isEqualTo _id) then {
+	private _antwort = missionNamespace getVariable ["Nilia_DB_ArsenalAntwort", []];
+	if ((_antwort param [0, ""]) isEqualTo _id) then {
+		_antwort params ["", ["_rangOk", false], ["_rangZahl", 0], "", ["_itemsOk", false], ["_zeilen", []]];
+		systemChat format ["Datenbank: Rang %1, eigene Items: %2",
+			[_rangZahl, "nicht lesbar"] select !_rangOk,
+			[format ["%1 Einträge", count _zeilen], "nicht lesbar (Server-RPT: [Paul] Datenbankfehler)"] select !_itemsOk
+		];
+	} else {
 		systemChat "Keine Antwort von der Datenbank: Rang und eigene Items bleiben auf dem letzten Stand.";
 	};
 
+	// HashMap der DB-Waffenklassen und alle Bausteine neu bauen
+	missionNamespace setVariable ["Nilia_Arsenal_BausteineFertig", false];
+	if (!isNil "Nilia_DB_ArsenalPaare") then { [Nilia_DB_ArsenalPaare] call Nilia_fnc_Arsenal_DBArsenal; };
 	[] call Nilia_fnc_Arsenal_Bausteine;
 	[true] call Nilia_fnc_Arsenal_Bauen;
 

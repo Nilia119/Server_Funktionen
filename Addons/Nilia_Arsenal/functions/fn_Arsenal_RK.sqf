@@ -35,7 +35,3 @@ _action = ["Nilia_Player_Arsenal", "<t color='#417EFF'>Öffne dein Eigenes Arsen
 
 [_object, 0, ["ACE_MainActions"], _action] call ace_interact_menu_fnc_addActionToObject;
 
-// Arsenal neu laden: Rang und eigene Items frisch aus der Datenbank, Bausteine und Arsenal neu bauen
-_action = ["Nilia_Player_Arsenal_NeuLaden", "<t color='#FFB341'>Arsenal neu laden (Datenbank)", "", {[] call Nilia_fnc_Arsenal_NeuLaden;}, {true}] call ace_interact_menu_fnc_createAction;
-[_object, 0, ["ACE_MainActions"], _action] call ace_interact_menu_fnc_addActionToObject;
-

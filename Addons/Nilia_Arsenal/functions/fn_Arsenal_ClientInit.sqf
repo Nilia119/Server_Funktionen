@@ -2,8 +2,8 @@
 //	Author: [EuDef] Nilia | Arsenal-Cache
 //
 //	Description:
-//		Client (postInit): Übernimmt die Waffenklassen aus der Datenbank als HashMap und liest die
-//		Bausteine des Arsenals einmal ein. Das Arsenal selbst wird erst beim Laden eines Loadouts gebaut.
+//		Client (postInit): Übernimmt die Waffenklassen aus der Datenbank als HashMap. Bausteine und Arsenal
+//		werden erst beim allerersten Laden eines Loadouts gebaut (Nilia_fnc_Arsenal_Bauen).
 //
 //	Parameter(s):
 //		keine
@@ -19,7 +19,7 @@ if (!hasInterface) exitWith {};
 };
 
 [] spawn {
-	// warten, bis der Spieler da ist und init.sqf seine Nilia_MNS_*-Variablen gesetzt hat
+	// warten, bis der Spieler da ist
 	waitUntil { uiSleep 1; !isNull player && { time > 1 } };
 
 	// schon vorhandener Stand (JIP oder schneller Server)
@@ -27,7 +27,4 @@ if (!hasInterface) exitWith {};
 		[Nilia_DB_ArsenalPaare] call Nilia_fnc_Arsenal_DBArsenal;
 	};
 
-	if !(missionNamespace getVariable ["Nilia_Arsenal_BausteineFertig", false]) then {
-		[] call Nilia_fnc_Arsenal_Bausteine;
-	};
 };

@@ -20,9 +20,11 @@ private _unit = player;
 private _name = name _unit;
 private _rangnr = 0;
 
-// Arsenal-Cache: Das Loadout setzt Klasse und Waffenklasse erst nach diesem Aufruf, daher kurz danach bauen.
-// Gleiche Klasse wie im Cache = kein Neubau (Nilia_fnc_Arsenal_Bauen vergleicht Klasse, Waffenklasse, Rang).
-[{ [] call Nilia_fnc_Arsenal_Bauen; }, [], 1] call CBA_fnc_waitAndExecute;
+// Arsenal-Cache: nur beim allerersten Loadout bauen. Das Loadout setzt Klasse und Waffenklasse erst nach diesem
+// Aufruf, daher kurz danach. Später baut nur noch das Öffnen (andere Nilia_Klasse) oder "Arsenal neu laden".
+if (isNil "Nilia_Arsenal_Cache") then {
+	[{ if (isNil "Nilia_Arsenal_Cache") then { [] call Nilia_fnc_Arsenal_Bauen; }; }, [], 1] call CBA_fnc_waitAndExecute;
+};
 
 // Portal-Anbindung: Rang_Zahl aus der Arma-DB hat Vorrang (Rang pflegt das Portal, keine Zeile = 0).
 // Nur ohne Datenbank (oder in der Übergangszeit, siehe Nilia_fnc_Arsenal_RangAusDB) gilt der Rang aus dem Namen.

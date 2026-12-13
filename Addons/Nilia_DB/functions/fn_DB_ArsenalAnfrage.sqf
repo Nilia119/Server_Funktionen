@@ -68,6 +68,7 @@ if ((_uid regexMatch "^[A-Za-z0-9_]{1,40}$") && { missionNamespace getVariable [
 			_itemsOk = true;
 			_zeilen = _items select 1;
 		};
+		diag_log format ["[Paul] Arsenal-Anfrage %1 (%2): Rang %3, Spieler-Items gelesen %4, %5 Zeilen.", _uid, _id, _rangZahl, _itemsOk, count _zeilen];
 	};
 };
 

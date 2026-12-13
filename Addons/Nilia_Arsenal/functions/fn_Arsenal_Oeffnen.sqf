@@ -3,7 +3,7 @@
 //
 //	Description:
 //		Client: Öffnet das persönliche Arsenal mit dem gecachten Inhalt. Berechnet wird nur, wenn sich seit
-//		dem letzten Bauen Klasse, Waffenklasse oder Rang geändert haben. Nach einem Respawn bleibt der Inhalt
+//		dem letzten Bauen Nilia_Klasse geändert hat (lokal aus den Bausteinen, keine Datenbank-Anfrage). Nach einem Respawn bleibt der Inhalt
 //		gleich, er wird nur dem neuen Spielerobjekt zugewiesen.
 //
 //	Parameter(s):

@@ -30,25 +30,24 @@ Items, Kleidung, Basis-Items und Missions-Items (`Nilia_MNS_<Waffenklasse>`) ble
 
 Das persönliche Arsenal wird nicht mehr bei jedem Öffnen berechnet.
 
-| Ereignis | Bausteine | Gebautes Arsenal | Datenbank-Anfrage |
+| Ereignis | Bausteine + DB-HashMap | Gebautes Arsenal | Datenbank-Anfrage |
 |---|---|---|---|
-| Join | einlesen | – | ja (Rang, Spieler-Items) |
-| Loadout laden, gleiche Klasse | bleiben | bleibt | nein |
-| Loadout laden, andere Klasse | bleiben | neu bauen | nein |
-| Arsenal öffnen | bleiben | wiederverwenden | nein |
+| Join | – | – | ja, einmal (Rang, Spieler-Items) |
+| Allererstes Loadout | bauen | bauen | nein |
+| Weitere Loadouts | bleiben | bleibt | nein |
+| Arsenal öffnen, gleiche `Nilia_Klasse` | bleiben | wiederverwenden | nein |
+| Arsenal öffnen, andere `Nilia_Klasse` | bleiben | neu bauen (aus den Bausteinen) | nein |
 | Respawn | bleiben | bleibt (nur dem neuen Spielerobjekt zugewiesen) | nein |
-| „Arsenal neu laden (Datenbank)“ an der Fahne | neu einlesen | neu bauen | ja |
-| Debug-Fahne ändert Rang/Klasse | bleiben | neu bauen | nein |
+| Mausrad-Aktion „Arsenal zurücksetzen / neu laden (Datenbank)“ an der Loadout-Fahne | neu bauen | neu bauen | ja (Rang, Spieler-Items) |
 
 - **Bausteine** (`Nilia_fnc_Arsenal_Bausteine`): jede Funktion der Kategorien `Nilia_Arsenal_Rang_*` liegt als `Nilia_AB_<Name>` vor, die Basis-Items als `Nilia_AB_Basis`.
   Die Klassen-Funktionen lesen diese Variablen über `Nilia_fnc_Arsenal_Baustein`.
 - **DB-Waffenklassen als HashMap:** Der Server verteilt ein Paket `Nilia_DB_ArsenalPaare`, der Client baut daraus `Nilia_DB_Arsenal`
   (Waffenklasse → Stufe → Items). Die Stufen-Dateien lesen über `Nilia_fnc_Arsenal_DBPool`, ohne DB gilt die eingebaute Liste.
-- **Gebautes Arsenal** (`Nilia_fnc_Arsenal_Bauen`): Schlüssel `[Nilia_Klasse, Nilia_Waffenklasse, Nilia_Rang]`, Ablage in `Nilia_Arsenal_Cache`.
-  Gebaut wird eine Sekunde nach dem Laden eines Loadouts (`Nilia_fnc_Arsenal_setGlobalRang`) und beim Öffnen, wenn der Schlüssel nicht passt.
+- **Gebautes Arsenal** (`Nilia_fnc_Arsenal_Bauen`): Schlüssel `Nilia_Klasse`, Ablage in `Nilia_Arsenal_Cache`.
 - **Öffnen:** `Nilia_fnc_Arsenal_Oeffnen` (`Nilia_fnc_Arsenal_Calculate` leitet dorthin weiter).
-- **Neu laden:** `Nilia_fnc_Arsenal_NeuLaden`, als ACE-Aktion am Arsenal-Objekt und als Aktion an der Loadout-Fahne.
-  Käufe im Punkteshop und Rang-Änderungen im Portal kommen nur so (oder beim nächsten Join) ins Arsenal.
+- **Zurücksetzen:** `Nilia_fnc_Arsenal_NeuLaden`, nur als Mausrad-Aktion an der Loadout-Fahne (`Nilia_fnc_Loadout`). Meldet im Chat Rang und Anzahl
+  der eigenen Items aus der DB; schlägt das Lesen fehl, steht der Grund im Server-RPT (`[Paul] Datenbankfehler`), jede Anfrage auch als `[Paul] Arsenal-Anfrage`.
 - Waffenklassen-Tabellen liest der Server weiterhin nur beim Missionsstart.
 
 ## Regeln
@@ -77,7 +76,7 @@ Beide müssen auf den Clients gesetzt sein, z. B. in der `init.sqf` der Mission:
 - Server-RPT nach dem Start: `[Paul] Waffenklassen aus der Datenbank geladen: N Einträge.`
 - Im Spiel (Debug-Konsole): `Nilia_DB_WaffenklassenStand` → `[Anzahl, nicht geladene Tabellen]`, `Nilia_DB_Rang` → `[Rang_Zahl, vom Portal gesetzt]`.
 - Testfälle: Editor ohne extDB3 (alles wie bisher) · Server mit DB (Rang aus dem Portal, Hinweis beim Laden des Loadouts) ·
-  im Portal ein Spieler-Item vergeben, an der Fahne „Arsenal neu laden“ wählen und das Arsenal öffnen · Mission mit `Nilia_MNS_PlayerItemsIgnore = true`.
+  im Portal ein Spieler-Item vergeben, an der Loadout-Fahne „Arsenal zurücksetzen / neu laden (Datenbank)“ wählen und das Arsenal öffnen · Mission mit `Nilia_MNS_PlayerItemsIgnore = true`.
 
 ## Geänderte Dateien
 
