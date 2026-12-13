@@ -26,7 +26,7 @@ if (("extDB3" callExtension "9:VERSION") isEqualTo "") exitWith {
 
 // Protokoll und Tabellen-Präfix kommen aus Nilia_fnc_DB_Init
 private _protocol = missionNamespace getVariable ["Nilia_DB_Protokoll", "SQL_PROTOCOL"];
-private _users = format ["%1Nutzer", missionNamespace getVariable ["Nilia_DB_Prefix", "nc_0p18___EuDef_"]];
+private _users = format ["%1Nutzer", missionNamespace getVariable ["Nilia_DB_Prefix", "EuDef_"]];
 
 // Sonderzeichen wie [ ] " . bleiben erhalten! Nur ' und \ werden für MySQL sicher maskiert:
 private _sqlSafeName = (_name regexReplace ["\\", "\\\\"]) regexReplace ["'", "''"];

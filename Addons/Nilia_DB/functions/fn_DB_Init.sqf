@@ -26,7 +26,7 @@ if (hasInterface) then {
 if (!isServer) exitWith {};
 
 // Tabellen-Präfix der Arma-DB (NocoDB) und Protokollname, an einer Stelle für alle Nilia_DB-Funktionen
-Nilia_DB_Prefix = "nc_0p18___EuDef_";
+Nilia_DB_Prefix = "EuDef_";
 Nilia_DB_Protokoll = "SQL_PROTOCOL";
 Nilia_DB_Bereit = false;
 

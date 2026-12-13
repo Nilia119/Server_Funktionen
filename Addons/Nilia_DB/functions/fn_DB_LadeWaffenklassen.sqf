@@ -22,7 +22,7 @@
 //
 if (!isServer) exitWith { 0 };
 
-private _prefix = missionNamespace getVariable ["Nilia_DB_Prefix", "nc_0p18___EuDef_"];
+private _prefix = missionNamespace getVariable ["Nilia_DB_Prefix", "EuDef_"];
 private _gesamt = 0;
 private _fehler = [];
 private _paare = [];
