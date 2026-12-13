@@ -17,8 +17,8 @@
 //	Example:
 //		#include "Klassen\Standard\Gefreiter.hpp"
 //
-// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
-missionNamespace getVariable ["Nilia_DB_Klasse_Kompakt2_1", [
+// Portal-Anbindung: Stand aus der Arma-DB (HashMap Nilia_DB_Arsenal, Nilia_fnc_Arsenal_DBPool), die Liste unten gilt nur ohne Datenbank
+["Kompakt2", 1, [
     "rhsusf_weap_MP7A2","rhsusf_mag_40Rnd_46x30_FMJ","rhsusf_weap_MP7A2_aor1","rhsusf_weap_MP7A2_winter","rhsusf_weap_MP7A2_desert",
     "rhs_weap_M590_5RD"
-]]
+]] call Nilia_fnc_Arsenal_DBPool

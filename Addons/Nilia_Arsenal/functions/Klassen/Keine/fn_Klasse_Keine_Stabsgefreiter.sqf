@@ -18,8 +18,8 @@
 //		#include "Klassen\Keine\Stabsgefreiter.hpp"
 //
 
-// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
-missionNamespace getVariable ["Nilia_DB_Klasse_Keine_4", [
+// Portal-Anbindung: Stand aus der Arma-DB (HashMap Nilia_DB_Arsenal, Nilia_fnc_Arsenal_DBPool), die Liste unten gilt nur ohne Datenbank
+["Keine", 4, [
     "EUFOR_Uniforms_Tropen_Shirt","EUFOR_Uniforms_Tropen","EUFOR_Uniforms_Tropen_Sleeves",
     "EUFOR_Vest_Carrier_Spec_Fleck","EUFOR_Vest_Carrier_Spec_Fleck1","EUFOR_Vest_Carrier_Spec_Schnee","EUFOR_Vest_Carrier_Spec_Multi","EUFOR_Vest_Carrier_Spec_TropenD",
     "EUFOR_Vest_TacVest_Tropen","EUFOR_Vest_Carrier_1_Tropen","EUFOR_Vest_Carrier_2_Tropen","EUFOR_Vest_Carrier_3_Tropen","EUFOR_Vest_Carrier_Spec_Tropen","EUFOR_Vest_KBT_Tropen",
@@ -34,4 +34,4 @@ missionNamespace getVariable ["Nilia_DB_Klasse_Keine_4", [
 	"30Rnd_680x51TVCM_Mag_Tan_Tracer_F","30Rnd_680x51TVCM_Mag_Blk_Tracer_F","30Rnd_680x51TVCM_Mag_Tan_F","30Rnd_680x51TVCM_Mag_Blk_F",  // RM277 30rnd.
     "hlc_30rnd_762x51_M_FAL","hlc_30rnd_762x51_MDIM_FAL","hlc_30Rnd_762x51_B_fal", // FAL 30rnd.
     "rhsusf_weap_m1911a1","crow_x26_green"
-]]
+]] call Nilia_fnc_Arsenal_DBPool

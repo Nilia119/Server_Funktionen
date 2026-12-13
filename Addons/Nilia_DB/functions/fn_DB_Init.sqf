@@ -14,12 +14,12 @@
 //		[this] call Nilia_fnc_DB_registerPlayer;
 //
 //
-// 0. Client: Rang aus dem Portal holen, sobald der Spieler da ist (Antwort: Nilia_fnc_DB_ArsenalAntwort).
-//    Beim Öffnen des Arsenals wird Rang und Spieler-Items noch einmal frisch gelesen.
+// 0. Client: Rang und Spieler-Items aus dem Portal holen, sobald der Spieler da ist (Antwort: Nilia_fnc_DB_ArsenalAntwort).
+//    Danach nur noch über "Arsenal neu laden" an der Fahne (Nilia_fnc_Arsenal_NeuLaden).
 if (hasInterface) then {
 	[] spawn {
 		waitUntil { uiSleep 1; !isNull player && { getPlayerUID player != "" } };
-		[player, "start", false] remoteExec ["Nilia_fnc_DB_ArsenalAnfrage", 2];
+		[player, "start", true] remoteExec ["Nilia_fnc_DB_ArsenalAnfrage", 2];
 	};
 };
 

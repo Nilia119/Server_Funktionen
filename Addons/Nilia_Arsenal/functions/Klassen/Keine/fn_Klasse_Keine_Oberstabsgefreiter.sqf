@@ -18,8 +18,8 @@
 //		#include "Klassen\Keine\Oberstabsgefreiter.hpp"
 //
 
-// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
-missionNamespace getVariable ["Nilia_DB_Klasse_Keine_5", [
+// Portal-Anbindung: Stand aus der Arma-DB (HashMap Nilia_DB_Arsenal, Nilia_fnc_Arsenal_DBPool), die Liste unten gilt nur ohne Datenbank
+["Keine", 5, [
     "EUFOR_Uniforms_Tarn_Tropen","EUFOR_Uniforms_Tarn_Tropen_Sleeves","EUFOR_Uniforms_Tarn_Tropen_Shirt","EUFOR_Helmets_HelmetB_TI_Tropen",
     "EUFOR_Vest_Carrier_GL_Fleck","EUFOR_Vest_Carrier_GL_Fleck1","EUFOR_Vest_Carrier_GL_Schnee","EUFOR_Vest_Carrier_GL_Multi","EUFOR_Vest_Carrier_GL_Tropen",
     "EUFOR_Vest_Carrier_GL_TropenD",
@@ -42,4 +42,4 @@ missionNamespace getVariable ["Nilia_DB_Klasse_Keine_5", [
     "JAS_GPNVG18_blk_TI","JAS_GPNVG18_Tan_TI",   // NVGs
     "CUP_optic_SB_11_4x20_PM_pip","NForce_Atcr_RMR_Top_SkeetIR_Down","rhsusf_acc_anpas13gv1","a3ti_reapir_pip"       //ReapIR
 
-]]
+]] call Nilia_fnc_Arsenal_DBPool

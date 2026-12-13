@@ -17,14 +17,39 @@ gekauft) ebenfalls aus der DB. Ohne Datenbank läuft alles wie bisher.
 
 | Wann | Wer | Was |
 |---|---|---|
-| Missionsstart | Server | `Nilia_fnc_DB_LadeWaffenklassen` liest alle 10 Waffenklassen-Tabellen und verteilt sie als `Nilia_DB_Klasse_<Waffenklasse>_<Stufe>` (0–7) an alle Clients, auch an später verbundene. |
-| Spieler ist da | Client → Server | Rang holen (`Nilia_DB_Rang`). Damit setzt `Nilia_fnc_Arsenal_setGlobalRang` beim Laden des Loadouts an der Fahne den Rang. |
-| Arsenal öffnen | Client → Server | Rang und Spieler-Items frisch lesen (Käufe während der Mission kommen also an), dann wie bisher rechnen und öffnen. |
+| Missionsstart | Server | `Nilia_fnc_DB_LadeWaffenklassen` liest alle 10 Waffenklassen-Tabellen und verteilt sie als `Nilia_DB_ArsenalPaare` an alle Clients (dort HashMap `Nilia_DB_Arsenal`, Stufen 0–7), auch an später verbundene. |
+| Spieler ist da | Client → Server | Rang und Spieler-Items holen (`Nilia_DB_Rang`, `Nilia_DB_SpielerItems`). Damit setzt `Nilia_fnc_Arsenal_setGlobalRang` beim Laden des Loadouts an der Fahne den Rang. |
+| Arsenal neu laden | Client → Server | Rang und Spieler-Items frisch lesen, Bausteine und Arsenal neu bauen (siehe Arsenal-Cache). |
 | Verbinden | Server | Nutzertabelle wie bisher: nur `Name` und `Letzter_Login`; neue Zeilen per `INSERT IGNORE`. Rang und Rang_Zahl schreibt nur das Portal. |
 
 Die Stufen-Dateien `Klassen/<Waffenklasse>/fn_Klasse_<Waffenklasse>_<Stufe>.sqf` liefern jetzt den DB-Stand und nur ohne
 Datenbank ihre eingebaute Liste. Die Klassen-Funktionen (`fn_Arsenal_Klasse_*.sqf`) zählen die Stufen weiter selbst zusammen,
 Items, Kleidung, Basis-Items und Missions-Items (`Nilia_MNS_<Waffenklasse>`) bleiben im SQF.
+
+## Arsenal-Cache
+
+Das persönliche Arsenal wird nicht mehr bei jedem Öffnen berechnet.
+
+| Ereignis | Bausteine | Gebautes Arsenal | Datenbank-Anfrage |
+|---|---|---|---|
+| Join | einlesen | – | ja (Rang, Spieler-Items) |
+| Loadout laden, gleiche Klasse | bleiben | bleibt | nein |
+| Loadout laden, andere Klasse | bleiben | neu bauen | nein |
+| Arsenal öffnen | bleiben | wiederverwenden | nein |
+| Respawn | bleiben | bleibt (nur dem neuen Spielerobjekt zugewiesen) | nein |
+| „Arsenal neu laden (Datenbank)“ an der Fahne | neu einlesen | neu bauen | ja |
+| Debug-Fahne ändert Rang/Klasse | bleiben | neu bauen | nein |
+
+- **Bausteine** (`Nilia_fnc_Arsenal_Bausteine`): jede Funktion der Kategorien `Nilia_Arsenal_Rang_*` liegt als `Nilia_AB_<Name>` vor, die Basis-Items als `Nilia_AB_Basis`.
+  Die Klassen-Funktionen lesen diese Variablen über `Nilia_fnc_Arsenal_Baustein`.
+- **DB-Waffenklassen als HashMap:** Der Server verteilt ein Paket `Nilia_DB_ArsenalPaare`, der Client baut daraus `Nilia_DB_Arsenal`
+  (Waffenklasse → Stufe → Items). Die Stufen-Dateien lesen über `Nilia_fnc_Arsenal_DBPool`, ohne DB gilt die eingebaute Liste.
+- **Gebautes Arsenal** (`Nilia_fnc_Arsenal_Bauen`): Schlüssel `[Nilia_Klasse, Nilia_Waffenklasse, Nilia_Rang]`, Ablage in `Nilia_Arsenal_Cache`.
+  Gebaut wird eine Sekunde nach dem Laden eines Loadouts (`Nilia_fnc_Arsenal_setGlobalRang`) und beim Öffnen, wenn der Schlüssel nicht passt.
+- **Öffnen:** `Nilia_fnc_Arsenal_Oeffnen` (`Nilia_fnc_Arsenal_Calculate` leitet dorthin weiter).
+- **Neu laden:** `Nilia_fnc_Arsenal_NeuLaden`, als ACE-Aktion am Arsenal-Objekt und als Aktion an der Loadout-Fahne.
+  Käufe im Punkteshop und Rang-Änderungen im Portal kommen nur so (oder beim nächsten Join) ins Arsenal.
+- Waffenklassen-Tabellen liest der Server weiterhin nur beim Missionsstart.
 
 ## Regeln
 
@@ -52,7 +77,7 @@ Beide müssen auf den Clients gesetzt sein, z. B. in der `init.sqf` der Mission:
 - Server-RPT nach dem Start: `[Paul] Waffenklassen aus der Datenbank geladen: N Einträge.`
 - Im Spiel (Debug-Konsole): `Nilia_DB_WaffenklassenStand` → `[Anzahl, nicht geladene Tabellen]`, `Nilia_DB_Rang` → `[Rang_Zahl, vom Portal gesetzt]`.
 - Testfälle: Editor ohne extDB3 (alles wie bisher) · Server mit DB (Rang aus dem Portal, Hinweis beim Laden des Loadouts) ·
-  im Portal ein Spieler-Item vergeben und das Arsenal neu öffnen · Mission mit `Nilia_MNS_PlayerItemsIgnore = true`.
+  im Portal ein Spieler-Item vergeben, an der Fahne „Arsenal neu laden“ wählen und das Arsenal öffnen · Mission mit `Nilia_MNS_PlayerItemsIgnore = true`.
 
 ## Geänderte Dateien
 

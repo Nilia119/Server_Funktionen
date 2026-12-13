@@ -3,10 +3,10 @@
 //
 //	Description:
 //		Lädt beim Missionsstart die Waffenklassen-Tabellen (Portal › Adminpanel › Missionen › Arsenal) aus der Arma-DB
-//		und legt sie global als Nilia_DB_Klasse_<Waffenklasse>_<Stufe> ab (Stufe 0 bis 7, je nur die Einträge genau
-//		dieser Stufe; zusammengezählt wird wie bisher in den Klassen-Funktionen). Die Variablen gehen an alle
-//		Clients, auch an später verbundene.
-//		Fehlt eine Tabelle oder schlägt die Abfrage fehl, bleiben ihre Variablen leer und die Stufen-Dateien
+//		und verteilt sie als Nilia_DB_ArsenalPaare = [[Waffenklasse, [[Stufe, [Items]], ...]], ...] (Stufe 0 bis 7,
+//		je nur die Einträge genau dieser Stufe; zusammengezählt wird wie bisher in den Klassen-Funktionen) an alle
+//		Clients, auch an später verbundene. Dort wird daraus die HashMap Nilia_DB_Arsenal.
+//		Fehlt eine Tabelle oder schlägt die Abfrage fehl, fehlt sie in der HashMap und die Stufen-Dateien
 //		liefern ihre eingebaute Liste (Rückfall wie ohne Datenbank).
 //		Zeilen mit __nc_deleted = 1 oder ohne Klassenname werden übersprungen.
 //		Nur auf dem Server, im geplanten Umfeld (spawn).
@@ -25,6 +25,7 @@ if (!isServer) exitWith { 0 };
 private _prefix = missionNamespace getVariable ["Nilia_DB_Prefix", "nc_0p18___EuDef_"];
 private _gesamt = 0;
 private _fehler = [];
+private _paare = [];
 
 // Waffenklasse im Script (Nilia_Waffenklasse, Ordner unter Klassen) und Tabelle in der DB (Arsenal_<Tabelle>)
 {
@@ -45,9 +46,9 @@ private _fehler = [];
 			};
 		} forEach (_res select 1);
 
-		{
-			missionNamespace setVariable [format ["Nilia_DB_Klasse_%1_%2", _pool, _forEachIndex], _x, true];
-		} forEach _stufen;
+		private _stufenPaare = [];
+		{ _stufenPaare pushBack [_forEachIndex, _x]; } forEach _stufen;
+		_paare pushBack [_pool, _stufenPaare];
 		_gesamt = _gesamt + count (_res select 1);
 	} else {
 		_fehler pushBack _tabelle;
@@ -65,6 +66,9 @@ private _fehler = [];
 	["PA", "PA"]
 ];
 
+// Ein Paket für alle Clients; dort wird daraus die HashMap Nilia_DB_Arsenal (Nilia_fnc_Arsenal_DBArsenal)
+missionNamespace setVariable ["Nilia_DB_ArsenalPaare", _paare, true];
+if (hasInterface) then { [_paare] call Nilia_fnc_Arsenal_DBArsenal; }; // Host: publicVariable-EH greift lokal nicht
 missionNamespace setVariable ["Nilia_DB_WaffenklassenStand", [_gesamt, _fehler], true];
 if (_fehler isEqualTo []) then {
 	diag_log format ["[Paul] Waffenklassen aus der Datenbank geladen: %1 Einträge.", _gesamt];

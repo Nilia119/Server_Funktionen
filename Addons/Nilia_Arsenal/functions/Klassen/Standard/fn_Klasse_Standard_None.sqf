@@ -17,15 +17,15 @@
 //	Example:
 //		#include "Klassen\Standard\None.hpp"
 //
-// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
+// Portal-Anbindung: Stand aus der Arma-DB (HashMap Nilia_DB_Arsenal, Nilia_fnc_Arsenal_DBPool), die Liste unten gilt nur ohne Datenbank
 private _baseItems =
-missionNamespace getVariable ["Nilia_DB_Klasse_Standard_0", [
+["Standard", 0, [
         "B_Rangemaster_belt","B_Rangemaster_belt_khaki","B_Rangemaster_belt_coyote","B_Rangemaster_belt_black","B_Rangemaster_belt_tropic","B_Rangemaster_belt_woodland",
         "hlc_rifle_416D145","hlc_rifle_416D145_tan","hlc_rifle_416D145_wdl",
 		"RM277_F","RM277_Blk_F","RM277_Khk_F",
         "hlc_rifle_G36E1",
         "hlc_rifle_G36V"
-]];
+]] call Nilia_fnc_Arsenal_DBPool;
 
 // MissionNamespace Items anhängen
 private _MnsItems = missionNamespace getVariable ["Nilia_MNS_Standard", []];

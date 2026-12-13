@@ -18,8 +18,8 @@
 //		#include "Klassen\Keine\Hauptgefreiter.hpp"
 //
 
-// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
-missionNamespace getVariable ["Nilia_DB_Klasse_Keine_3", [
+// Portal-Anbindung: Stand aus der Arma-DB (HashMap Nilia_DB_Arsenal, Nilia_fnc_Arsenal_DBPool), die Liste unten gilt nur ohne Datenbank
+["Keine", 3, [
     "EUFOR_Uniforms_Tarn_Schnee","EUFOR_Uniforms_Tarn_Schnee_Sleeves","EUFOR_Uniforms_Tarn_TropenD","EUFOR_Uniforms_Tarn_TropenD_Sleeves",
     "EUFOR_Uniforms_Tarn_TropenD_Shirt","EUFOR_Uniforms_Tarn_Multi","EUFOR_Uniforms_Tarn_Multi_Sleeves","EUFOR_Uniforms_Tarn_Multi_Shirt","EUFOR_Uniforms_Tarn_Fleck",
     "EUFOR_Uniforms_Tarn_Fleck_Sleeves","EUFOR_Uniforms_Tarn_Fleck_Shirt",    // EUFOR Tarn Uniform
@@ -31,4 +31,4 @@ missionNamespace getVariable ["Nilia_DB_Klasse_Keine_3", [
     "EUFOR_Helmets_HelmetB_TI_Fleck","EUFOR_Helmets_HelmetB_TI_Multi","EUFOR_Helmets_HelmetB_TI_Schnee","EUFOR_Helmets_HelmetB_TI_TropenD",
     "EUFOR_Helmets_HBK_Headset_Fleck","EUFOR_Helmets_HBK_Headset_Multi","EUFOR_Helmets_HBK_Headset_Schnee","EUFOR_Helmets_HBK_Headset_TropenD",
     "rhsusf_weap_m9","crow_x26_yellow"
-]]
+]] call Nilia_fnc_Arsenal_DBPool

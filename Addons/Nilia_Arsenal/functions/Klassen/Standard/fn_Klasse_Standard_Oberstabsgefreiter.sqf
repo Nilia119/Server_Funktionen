@@ -18,12 +18,12 @@
 //		#include "Klassen\Standard\Oberstabsgefreiter.hpp"
 //
 
-// Portal-Anbindung: Stand aus der Arma-DB (Nilia_fnc_DB_LadeWaffenklassen), die Liste unten gilt nur ohne Datenbank
-missionNamespace getVariable ["Nilia_DB_Klasse_Standard_5", [
+// Portal-Anbindung: Stand aus der Arma-DB (HashMap Nilia_DB_Arsenal, Nilia_fnc_Arsenal_DBPool), die Liste unten gilt nur ohne Datenbank
+["Standard", 5, [
     "hlc_rifle_auga3_b_grip","hlc_rifle_auga3_bl_grip","hlc_rifle_auga3_grip",
     "hlc_grip_PMVFG",
     "hlc_rifle_bcmjack",
     "arifle_Katiba_F",
 	"rhs_weap_ak104_npz","rhs_weap_ak104_zenitco01_b33",
     "hlc_rifle_g3ka4"
-]]
+]] call Nilia_fnc_Arsenal_DBPool
