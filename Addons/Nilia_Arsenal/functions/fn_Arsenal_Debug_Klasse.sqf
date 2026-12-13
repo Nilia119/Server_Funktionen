@@ -42,6 +42,7 @@ _obj addAction [
                 {
                         params ["_target", "_caller", "_actionId", "_klassenWert"];
                 _caller setVariable ["Nilia_Klasse", _klassenWert];
+                missionNamespace setVariable ["Nilia_Arsenal_Cache", nil]; // beim nächsten Öffnen neu berechnen
                 private _msg = format ["%1 hat seine Klasse zu %2 geändert.", name _caller, _klassenWert];
                 [_msg] remoteExec ["systemChat", 0]; // Nachricht für alle sichtbar
                 },
@@ -56,6 +57,7 @@ _obj addAction [
                         params ["_target", "_caller"];
                 _caller setVariable ["Nilia_Klasse", nil];
                 _caller setVariable ["Nilia_Rang", nil];
+                missionNamespace setVariable ["Nilia_Arsenal_Cache", nil]; // beim nächsten Öffnen neu berechnen
                 systemChat "Du hast deine Klasse und Rang erfolgreich zurückgesetzt, bitte lade ein Standardloadout an der Fahne, damit alles wieder korrekt funktioniert!";
                 },
                 nil,

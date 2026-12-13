@@ -3,11 +3,13 @@
 //
 //	Description:
 //		Spielerspezifische Items. Kommen aus der Arma-DB (Tabelle Arsenal_Spieler): von Hand im Portal vergeben
-//		oder im Punkteshop gekauft. Je Zeile gilt genau eine Variante:
-//		  Alle = 1                → in jeder Waffenklasse
+//		oder im Punkteshop gekauft. Je Zeile, in dieser Reihenfolge:
 //		  Nur_Waffenklassen       → nur in diesen Waffenklassen (Komma-Liste, z. B. „Kompakt1,Kompakt2“)
 //		  Ausser_Waffenklassen    → in allen außer diesen
-//		  nichts davon gesetzt    → wie Alle
+//		  sonst (Alle = 1 oder nichts gesetzt) → in jeder Waffenklasse
+//		Eine gesetzte Beschränkung gilt also auch, wenn Alle = 1 ist.
+//		Klassenname darf mehrere Klassennamen enthalten (getrennt durch Komma, Semikolon oder Leerzeichen).
+//		Prüfen in der Debug-Konsole: Nilia_Arsenal_SpielerItemsPruefung → [Waffenklasse, [[Klassenname, aufgenommen, Grund], ...]]
 //		Maßgeblich ist die Waffenklasse der gewählten Rolle (Nilia_Waffenklasse, gesetzt beim Laden des Loadouts).
 //		Setzt die Mission Nilia_MNS_PlayerItemsIgnore = true (oder 1), gelten nur Zeilen mit Immer_erlaubt = 1.
 //		Ohne Datenbank (Editor, Einzelspieler ohne extDB3) gibt es nur die Grundausstattung unten.
@@ -32,28 +34,48 @@ if (_ausDB) then {
 	if !(_ignorieren isEqualType true) then { _ignorieren = false; };
 
 	private _waffenklasse = toLower (_unit getVariable ["Nilia_Waffenklasse", ""]);
-	private _zahl = { if (_this isEqualType "") then { parseNumber _this } else { _this } };
-	private _liste = { (toLower _this) splitString ", ;" };
+	// 1/0, "1"/"0", true/false, "true"/"false" aus der DB als Wahrheitswert
+	private _ja = {
+		if (_this isEqualType true) exitWith { _this };
+		if (_this isEqualType 0) exitWith { _this != 0 };
+		if (_this isEqualType "") exitWith { (toLower _this) in ["1", "true", "ja", "yes", "b'1'"] };
+		false
+	};
+	// Komma-/Semikolon-/Leerzeichen-Liste; nimmt auch ["a","b"] und leere Werte an
+	private _liste = {
+		if (_this isEqualType []) exitWith { _this apply { toLower str _x } };
+		if !(_this isEqualType "") exitWith { [] };
+		((toLower _this) splitString ",; []""") select { _x != "" }
+	};
 	private _anzahl = 0;
+	private _pruefung = [];
 
 	{
-		_x params [["_klassenname", ""], ["_alle", 0], ["_nur", ""], ["_ausser", ""], ["_immer", 0]];
-		private _erlaubt = (_immer call _zahl) isEqualTo 1 || { !_ignorieren };
-		if (_erlaubt && { _klassenname isEqualType "" } && { _klassenname != "" }) then {
-			private _nurListe = if (_nur isEqualType "") then { _nur call _liste } else { [] };
-			private _ausserListe = if (_ausser isEqualType "") then { _ausser call _liste } else { [] };
-			private _passt = switch (true) do {
-				case ((_alle call _zahl) isEqualTo 1): { true };
-				case !(_nurListe isEqualTo []): { _waffenklasse in _nurListe };
-				case !(_ausserListe isEqualTo []): { !(_waffenklasse in _ausserListe) };
-				default { true };
-			};
-			if (_passt) then {
-				_items pushBackUnique _klassenname;
+		_x params [["_klassennamen", ""], ["_alle", 0], ["_nur", ""], ["_ausser", ""], ["_immer", 0]];
+		private _nurListe = _nur call _liste;
+		private _ausserListe = _ausser call _liste;
+
+		// Beschränkung nach Waffenklasse hat Vorrang vor "Alle"
+		private _grund = switch (true) do {
+			case (_ignorieren && { !(_immer call _ja) }): { "Mission ignoriert Spieler-Items" };
+			case !(_nurListe isEqualTo []): { ["nicht in Nur_Waffenklassen", ""] select (_waffenklasse in _nurListe) };
+			case !(_ausserListe isEqualTo []): { ["in Ausser_Waffenklassen", ""] select !(_waffenklasse in _ausserListe) };
+			default { "" };
+		};
+
+		// Ein Feld darf mehrere Klassennamen enthalten (Komma, Semikolon, Leerzeichen)
+		private _namen = if (_klassennamen isEqualType "") then { (_klassennamen splitString ",; ") select { _x != "" } } else { [] };
+		{
+			if (_grund isEqualTo "") then {
+				_items pushBackUnique _x;
 				_anzahl = _anzahl + 1;
 			};
-		};
+			_pruefung pushBack [_x, _grund isEqualTo "", _grund];
+		} forEach _namen;
 	} forEach _zeilen;
+
+	// Für die Debug-Konsole: [Klassenname, aufgenommen, Grund], Waffenklasse
+	missionNamespace setVariable ["Nilia_Arsenal_SpielerItemsPruefung", [_waffenklasse, _pruefung]];
 
 	if (_anzahl > 0) then {
 		systemChat format ["Du hast %1 eigene Items aus dem Portal.", _anzahl];

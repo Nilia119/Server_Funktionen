@@ -19,18 +19,19 @@
 //
 if (!hasInterface) exitWith {};
 
-// Doppelklick abfangen; nach 15 Sekunden gilt ein hängender Ladevorgang als erledigt
+// Doppelklick abfangen; nach 30 Sekunden gilt ein hängender Ladevorgang als erledigt
 if (diag_tickTime < (missionNamespace getVariable ["Nilia_Arsenal_LaedtBis", 0])) exitWith {
 	systemChat "Arsenal wird gerade neu geladen …";
 };
-missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", diag_tickTime + 15];
+missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", diag_tickTime + 30];
 
 [] spawn {
 	private _id = str diag_tickTime;
 	missionNamespace setVariable ["Nilia_DB_ArsenalAntwort", []];
 	[player, _id, true] remoteExec ["Nilia_fnc_DB_ArsenalAnfrage", 2];
 
-	private _bis = diag_tickTime + 5;
+	systemChat "Arsenal wird zurückgesetzt, Datenbank wird abgefragt …";
+	private _bis = diag_tickTime + 20;
 	waitUntil {
 		uiSleep 0.1;
 		((missionNamespace getVariable ["Nilia_DB_ArsenalAntwort", []]) param [0, ""]) isEqualTo _id || { diag_tickTime > _bis }
@@ -45,6 +46,10 @@ missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", diag_tickTime + 15];
 	} else {
 		systemChat "Keine Antwort von der Datenbank: Rang und eigene Items bleiben auf dem letzten Stand.";
 	};
+
+	// Rang neu synchronisieren: von Hand an der Debug-Fahne gesetzter Rang gilt nicht mehr
+	player setVariable ["Nilia_Rang_Debug", nil];
+	[player] call Nilia_fnc_Arsenal_setGlobalRang;
 
 	// HashMap der DB-Waffenklassen und alle Bausteine neu bauen
 	missionNamespace setVariable ["Nilia_Arsenal_BausteineFertig", false];

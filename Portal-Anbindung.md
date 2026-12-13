@@ -46,20 +46,21 @@ Das persönliche Arsenal wird nicht mehr bei jedem Öffnen berechnet.
   (Waffenklasse → Stufe → Items). Die Stufen-Dateien lesen über `Nilia_fnc_Arsenal_DBPool`, ohne DB gilt die eingebaute Liste.
 - **Gebautes Arsenal** (`Nilia_fnc_Arsenal_Bauen`): Schlüssel `Nilia_Klasse`, Ablage in `Nilia_Arsenal_Cache`.
 - **Öffnen:** `Nilia_fnc_Arsenal_Oeffnen` (`Nilia_fnc_Arsenal_Calculate` leitet dorthin weiter).
-- **Zurücksetzen:** `Nilia_fnc_Arsenal_NeuLaden`, nur als Mausrad-Aktion an der Loadout-Fahne (`Nilia_fnc_Loadout`). Meldet im Chat Rang und Anzahl
+- **Zurücksetzen:** `Nilia_fnc_Arsenal_NeuLaden`, nur als Mausrad-Aktion an der Loadout-Fahne (`Nilia_fnc_Loadout`). Setzt einen Debug-Rang zurück und übernimmt den Rang neu aus der DB. Meldet im Chat Rang und Anzahl
   der eigenen Items aus der DB; schlägt das Lesen fehl, steht der Grund im Server-RPT (`[Paul] Datenbankfehler`), jede Anfrage auch als `[Paul] Arsenal-Anfrage`.
 - Waffenklassen-Tabellen liest der Server weiterhin nur beim Missionsstart.
 
 ## Regeln
 
 - **Rang:** `Rang_Zahl` zur SteamID; keine Zeile = 0. Ein Item ist sichtbar, wenn `Rang_Zahl` mindestens seine Stufe ist.
-- **Spieler-Items:** je Zeile `Alle = 1`, oder `Nur_Waffenklassen`, oder `Ausser_Waffenklassen` (Komma-Liste der Waffenklassen,
-  z. B. `Kompakt1,Kompakt2`); nichts gesetzt zählt wie Alle. Maßgeblich ist `Nilia_Waffenklasse` der gewählten Rolle.
-  Abgelaufene Zeilen löscht das Portal.
+- **Spieler-Items:** je Zeile zuerst `Nur_Waffenklassen`, dann `Ausser_Waffenklassen` (Komma-Liste der Waffenklassen,
+  z. B. `Kompakt1,Kompakt2`); ist keine Beschränkung gesetzt, gilt das Item in jeder Waffenklasse (auch wenn `Alle = 1`).
+  `Klassenname` darf mehrere Klassennamen enthalten. Maßgeblich ist `Nilia_Waffenklasse` der gewählten Rolle.
+  Prüfen: `Nilia_Arsenal_SpielerItemsPruefung` in der Debug-Konsole. Abgelaufene Zeilen löscht das Portal.
 - **Ohne Datenbank** (Editor, Einzelspieler ohne extDB3): Rang aus dem Spielernamen, eingebaute Waffenklassen-Listen,
   keine eigenen Items (außer dem Testeintrag für `_SP_PLAYER_`).
 - **Tabelle fehlt oder Abfrage schlägt fehl:** diese Waffenklasse nutzt ihre eingebaute Liste; steht im Server-RPT.
-- **Debug-Fahne:** Ein dort gesetzter Rang bleibt beim Öffnen des Arsenals stehen, bis das Loadout neu geladen wird.
+- **Debug-Fahne:** Klasse oder Rang setzen verwirft das gebaute Arsenal, es wird beim nächsten Öffnen neu berechnet. Ein dort gesetzter Rang bleibt bis zum Zurücksetzen an der Loadout-Fahne.
 
 ## Missionsvariablen
 
