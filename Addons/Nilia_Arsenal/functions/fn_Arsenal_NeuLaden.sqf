@@ -47,7 +47,16 @@ missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", diag_tickTime + 60];
 			[format ["%1 Tabellen, %2 Items", count _paare, _waffenItems], "nicht lesbar"] select !_waffenOk
 		];
 	} else {
-		systemChat "Keine Antwort von der Datenbank: Rang und eigene Items bleiben auf dem letzten Stand.";
+		systemChat "Keine Antwort von der Datenbank: Arsenal wurde NICHT zurückgesetzt, bitte erneut versuchen.";
+		missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", 0];
+	};
+	if !((_antwort param [0, ""]) isEqualTo _id) exitWith {};
+
+	// Keine halben Sachen: nur zurücksetzen, wenn Rang, Spieler-Items und Waffenklassen gelesen wurden
+	_antwort params ["", ["_rangOk", false], "", "", ["_itemsOk", false], "", ["_waffenOk", false]];
+	if !(_rangOk && { _itemsOk } && { _waffenOk }) exitWith {
+		systemChat "Datenbank nicht vollständig lesbar: Arsenal wurde NICHT zurückgesetzt, bitte erneut versuchen.";
+		missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", 0];
 	};
 
 	// Rang neu synchronisieren: von Hand an der Debug-Fahne gesetzter Rang gilt nicht mehr

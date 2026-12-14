@@ -25,8 +25,8 @@ clearItemCargoGlobal _obj;
 clearBackpackCargoGlobal _obj;
 
 
-[ _obj,
-[
+// Grundbestand aus den Content-Dateien (wird beim Zurücksetzen mit den DB-Items neu gesetzt)
+private _basis = [
 
         #include "Content\Uniforms.hpp",
         #include "Content\Vests.hpp",
@@ -39,10 +39,11 @@ clearBackpackCargoGlobal _obj;
         #include "Content\Items.hpp",
         #include "Content\BaseItems.hpp"
 
-], true ] call ace_arsenal_fnc_initBox; //true to add arsenal globally
+];
+[_obj, _basis, true] call ace_arsenal_fnc_initBox; //true to add arsenal globally
 
 // Items aus den DB-Waffenklassen ergänzen (ohne Spieler-Items)
-[_obj] call Nilia_fnc_Arsenal_VollMitDB;
+[_obj, _basis] call Nilia_fnc_Arsenal_VollMitDB;
 
 // Aktion für das Spieler Arsenal:
 
