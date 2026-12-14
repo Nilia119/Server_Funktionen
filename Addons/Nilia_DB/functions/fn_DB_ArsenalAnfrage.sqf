@@ -58,12 +58,13 @@ if ((_uid regexMatch "^[A-Za-z0-9_]{1,40}$") && { missionNamespace getVariable [
 		};
 	};
 
-	// Spieler-Items. Die Listen-Spalten werden als Text (CAST AS CHAR) und mit ; statt , gelesen: extDB3 hat sie
-	// sonst ohne Anführungszeichen geliefert, parseSimpleArray brach an "Kompakt1,DMR,MG" ab und alle folgenden
-	// Zeilen fehlten. Abgelaufene Zeilen (Gueltig_bis) werden übersprungen.
+	// Spieler-Items. extDB3 (TEXT2) setzt nur bei VARCHAR-Werten Anführungszeichen, TEXT-Spalten wie
+	// Nur_/Ausser_Waffenklassen kamen ohne an, parseSimpleArray brach dort ab und alle folgenden Zeilen fehlten.
+	// Daher alle Textspalten als VARCHAR lesen (CAST AS CHAR(255)), Listen mit ; statt ,.
+	// Abgelaufene Zeilen (Gueltig_bis) werden übersprungen.
 	if (_mitItems) then {
 		private _items = [format [
-			"SELECT CAST(Klassenname AS CHAR), COALESCE(Alle, 0), CAST(REPLACE(COALESCE(Nur_Waffenklassen, ''), ',', ';') AS CHAR), CAST(REPLACE(COALESCE(Ausser_Waffenklassen, ''), ',', ';') AS CHAR), COALESCE(Immer_erlaubt, 0) FROM %1Arsenal_Spieler WHERE SteamID = '%2' AND COALESCE(__nc_deleted, 0) = 0 AND COALESCE(Klassenname, '') <> '' AND (Gueltig_bis IS NULL OR Gueltig_bis > NOW())",
+			"SELECT CAST(Klassenname AS CHAR(255)), COALESCE(Alle, 0), CAST(REPLACE(COALESCE(Nur_Waffenklassen, ''), ',', ';') AS CHAR(255)), CAST(REPLACE(COALESCE(Ausser_Waffenklassen, ''), ',', ';') AS CHAR(255)), COALESCE(Immer_erlaubt, 0) FROM %1Arsenal_Spieler WHERE SteamID = '%2' AND COALESCE(__nc_deleted, 0) = 0 AND COALESCE(Klassenname, '') <> '' AND (Gueltig_bis IS NULL OR Gueltig_bis > NOW())",
 			_prefix, _uid
 		]] call Nilia_fnc_DB_Query;
 		if (_items select 0) then {
