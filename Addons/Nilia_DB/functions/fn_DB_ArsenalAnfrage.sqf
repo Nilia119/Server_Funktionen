@@ -11,6 +11,7 @@
 //		0: OBJECT - Spieler
 //		1: STRING - Kennung der Anfrage, kommt mit der Antwort zurück
 //		2: BOOL   - auch Spieler-Items lesen (Standard true)
+//		3: BOOL   - auch die Waffenklassen-Tabellen neu lesen (Standard false)
 //
 //	Returns:
 //		nichts
@@ -18,7 +19,7 @@
 //	Example:
 //		[player, "123", true] remoteExec ["Nilia_fnc_DB_ArsenalAnfrage", 2];
 //
-params [["_unit", objNull, [objNull]], ["_id", "", [""]], ["_mitItems", true, [true]]];
+params [["_unit", objNull, [objNull]], ["_id", "", [""]], ["_mitItems", true, [true]], ["_mitWaffenklassen", false, [false]]];
 
 if (!isServer) exitWith {};
 if (isNull _unit) exitWith {};
@@ -36,6 +37,8 @@ private _rangZahl = 0;
 private _rangGesetzt = false;
 private _itemsOk = false;
 private _zeilen = [];
+private _waffenOk = false;
+private _paare = [];
 
 // SteamID64 (bzw. _SP_PLAYER_ im Editor) kommt direkt in die Abfrage, daher nur Buchstaben, Ziffern und _
 if ((_uid regexMatch "^[A-Za-z0-9_]{1,40}$") && { missionNamespace getVariable ["Nilia_DB_Bereit", false] }) then {
@@ -75,4 +78,11 @@ if ((_uid regexMatch "^[A-Za-z0-9_]{1,40}$") && { missionNamespace getVariable [
 	};
 };
 
-[_id, _rangOk, _rangZahl, _rangGesetzt, _itemsOk, _zeilen] remoteExec ["Nilia_fnc_DB_ArsenalAntwort", _ziel];
+// Waffenklassen-Tabellen neu lesen (nur beim Zurücksetzen an der Loadout-Fahne)
+if (_mitWaffenklassen && { missionNamespace getVariable ["Nilia_DB_Bereit", false] }) then {
+	([false] call Nilia_fnc_DB_LadeWaffenklassen) params ["_ok", "_neuePaare"];
+	_waffenOk = _ok;
+	_paare = _neuePaare;
+};
+
+[_id, _rangOk, _rangZahl, _rangGesetzt, _itemsOk, _zeilen, _waffenOk, _paare] remoteExec ["Nilia_fnc_DB_ArsenalAntwort", _ziel];

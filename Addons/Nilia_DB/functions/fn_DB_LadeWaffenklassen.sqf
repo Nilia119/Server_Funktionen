@@ -10,17 +10,23 @@
 //		liefern ihre eingebaute Liste (Rückfall wie ohne Datenbank).
 //		Zeilen mit __nc_deleted = 1 oder ohne Klassenname werden übersprungen.
 //		Nur auf dem Server, im geplanten Umfeld (spawn).
+//		Beim Zurücksetzen an der Loadout-Fahne (Nilia_fnc_DB_ArsenalAnfrage) wird neu geladen, ohne an alle zu
+//		verteilen: Der anfragende Spieler bekommt die Daten mit der Antwort, die anderen behalten ihren Stand,
+//		die vollen Arsenale werden ergänzt.
 //
 //	Parameter(s):
-//		keine
+//		0: BOOL - an alle Clients verteilen (Standard true, Missionsstart)
 //
 //	Returns:
-//		NUMBER - Anzahl geladener Einträge
+//		ARRAY - [geladen (BOOL), Paare]
 //
 //	Example:
 //		[] spawn Nilia_fnc_DB_LadeWaffenklassen;
+//		private _res = [false] call Nilia_fnc_DB_LadeWaffenklassen;
 //
-if (!isServer) exitWith { 0 };
+params [["_verteilen", true, [true]]];
+
+if (!isServer) exitWith { [false, []] };
 
 private _prefix = Nilia_DB_Prefix;
 private _gesamt = 0;
@@ -55,10 +61,15 @@ private _paare = [];
 	};
 } forEach Nilia_DB_Waffenklassen; // zentral in fn_DB_Config.sqf
 
-// Ein Paket für alle Clients; dort wird daraus die HashMap Nilia_DB_Arsenal (Nilia_fnc_Arsenal_DBArsenal)
-missionNamespace setVariable ["Nilia_DB_ArsenalPaare", _paare, true];
-if (hasInterface) then { [_paare] call Nilia_fnc_Arsenal_DBArsenal; }; // Host: publicVariable-EH greift lokal nicht
-missionNamespace setVariable ["Nilia_DB_WaffenklassenStand", [_gesamt, _fehler], true];
+if (_verteilen) then {
+	// Ein Paket für alle Clients; dort wird daraus die HashMap Nilia_DB_Arsenal (Nilia_fnc_Arsenal_DBArsenal)
+	missionNamespace setVariable ["Nilia_DB_ArsenalPaare", _paare, true];
+	if (hasInterface) then { [_paare] call Nilia_fnc_Arsenal_DBArsenal; }; // Host: publicVariable-EH greift lokal nicht
+	missionNamespace setVariable ["Nilia_DB_WaffenklassenStand", [_gesamt, _fehler], true];
+} else {
+	// Nur auf dem Server aktualisieren (für die vollen Arsenale); der Anfragende bekommt die Paare mit der Antwort
+	missionNamespace setVariable ["Nilia_DB_ArsenalPaare", _paare];
+};
 [objNull] call Nilia_fnc_Arsenal_VollMitDB; // volle Arsenale um die DB-Items ergänzen
 if (_fehler isEqualTo []) then {
 	diag_log format ["[Paul] Waffenklassen aus der Datenbank geladen: %1 Einträge.", _gesamt];
@@ -66,4 +77,4 @@ if (_fehler isEqualTo []) then {
 	diag_log format ["[Paul] Waffenklassen aus der Datenbank: %1 Einträge, nicht geladen (eingebaute Liste gilt): %2", _gesamt, _fehler];
 };
 
-_gesamt
+[_fehler isEqualTo [] || { _paare isNotEqualTo [] }, _paare]
