@@ -19,11 +19,13 @@
 //
 if (!hasInterface) exitWith {};
 
-// Doppelklick abfangen; nach 60 Sekunden gilt ein hängender Ladevorgang als erledigt
+// Spam-Schutz: gesperrt, bis der Ladevorgang fertig ist, mindestens aber 10 Sekunden.
+// Nach 15 Sekunden gilt ein hängender Ladevorgang als erledigt.
 if (diag_tickTime < (missionNamespace getVariable ["Nilia_Arsenal_LaedtBis", 0])) exitWith {
-	systemChat "Arsenal wird gerade neu geladen …";
+	systemChat "Arsenal wird gerade zurückgesetzt, bitte kurz warten …";
 };
-missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", diag_tickTime + 60];
+missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", diag_tickTime + 15];
+missionNamespace setVariable ["Nilia_Arsenal_FruehestensFrei", diag_tickTime + 10];
 
 [] spawn {
 	private _id = str diag_tickTime;
@@ -31,7 +33,7 @@ missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", diag_tickTime + 60];
 	[player, _id, true, true] remoteExec ["Nilia_fnc_DB_ArsenalAnfrage", 2];
 
 	systemChat "Arsenal wird zurückgesetzt, Datenbank wird abgefragt …";
-	private _bis = diag_tickTime + 45;
+	private _bis = diag_tickTime + 14;
 	waitUntil {
 		uiSleep 0.1;
 		((missionNamespace getVariable ["Nilia_DB_ArsenalAntwort", []]) param [0, ""]) isEqualTo _id || { diag_tickTime > _bis }
@@ -48,7 +50,7 @@ missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", diag_tickTime + 60];
 		];
 	} else {
 		systemChat "Keine Antwort von der Datenbank: Arsenal wurde NICHT zurückgesetzt, bitte erneut versuchen.";
-		missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", 0];
+		missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", missionNamespace getVariable ["Nilia_Arsenal_FruehestensFrei", 0]];
 	};
 	if !((_antwort param [0, ""]) isEqualTo _id) exitWith {};
 
@@ -56,7 +58,7 @@ missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", diag_tickTime + 60];
 	_antwort params ["", ["_rangOk", false], "", "", ["_itemsOk", false], "", ["_waffenOk", false]];
 	if !(_rangOk && { _itemsOk } && { _waffenOk }) exitWith {
 		systemChat "Datenbank nicht vollständig lesbar: Arsenal wurde NICHT zurückgesetzt, bitte erneut versuchen.";
-		missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", 0];
+		missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", missionNamespace getVariable ["Nilia_Arsenal_FruehestensFrei", 0]];
 	};
 
 	// Rang neu synchronisieren: von Hand an der Debug-Fahne gesetzter Rang gilt nicht mehr
@@ -69,6 +71,6 @@ missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", diag_tickTime + 60];
 	[] call Nilia_fnc_Arsenal_Bausteine;
 	[true] call Nilia_fnc_Arsenal_Bauen;
 
-	missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", 0];
+	missionNamespace setVariable ["Nilia_Arsenal_LaedtBis", missionNamespace getVariable ["Nilia_Arsenal_FruehestensFrei", 0]];
 	systemChat "Arsenal neu geladen.";
 };

@@ -2,7 +2,7 @@
 //	Author: [EuDef] Nilia | Arsenal-Cache
 //
 //	Description:
-//		Server: Baut die vollen Arsenale (Nilia_fnc_Arsenal, Nilia_fnc_Arsenal_Voll) komplett neu auf:
+//		Server: Baut das volle Arsenal (Nilia_fnc_Arsenal_Voll) komplett neu auf:
 //		Grundbestand aus den Content-Dateien plus alle Items aus den DB-Waffenklassen (alle Waffenklassen,
 //		alle Stufen). Vorher werden alle Items der Box entfernt, aus der DB gelöschte Items verschwinden also.
 //		Spieler-Items kommen hier bewusst nicht hinein, die gibt es nur im persönlichen Arsenal.
