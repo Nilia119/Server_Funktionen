@@ -7,12 +7,12 @@ class Nilia_Arsenal_Rang_PA
     file="\Nilia_Arsenal\functions\Klassen\PA";
 
     //Name of file minus fn_ prefix. So fn_Arsenal.sqf
-    class Klasse_PA_None {};
-    class Klasse_PA_Gefreiter {};
-    class Klasse_PA_Obergefreiter {};
-    class Klasse_PA_Hauptgefreiter {};
-    class Klasse_PA_Stabsgefreiter {};
-    class Klasse_PA_Oberstabsgefreiter {};
-    class Klasse_PA_Korporal {};
-    class Klasse_PA_Stabskorporal {};
+    class Klassen_PA_None {};
+    class Klassen_PA_Gefreiter {};
+    class Klassen_PA_Obergefreiter {};
+    class Klassen_PA_Hauptgefreiter {};
+    class Klassen_PA_Stabsgefreiter {};
+    class Klassen_PA_Oberstabsgefreiter {};
+    class Klassen_PA_Korporal {};
+    class Klassen_PA_Stabskorporal {};
 };

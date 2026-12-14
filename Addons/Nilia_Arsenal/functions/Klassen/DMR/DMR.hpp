@@ -7,12 +7,12 @@ class Nilia_Arsenal_Rang_DMR
     file="\Nilia_Arsenal\functions\Klassen\DMR";
 
     //Name of file minus fn_ prefix. So fn_Arsenal.sqf
-    class Klasse_DMR_None {};
-    class Klasse_DMR_Gefreiter {};
-    class Klasse_DMR_Obergefreiter {};
-    class Klasse_DMR_Hauptgefreiter {};
-    class Klasse_DMR_Stabsgefreiter {};
-    class Klasse_DMR_Oberstabsgefreiter {};
-    class Klasse_DMR_Korporal {};
-    class Klasse_DMR_Stabskorporal {};
+    class Klassen_DMR_None {};
+    class Klassen_DMR_Gefreiter {};
+    class Klassen_DMR_Obergefreiter {};
+    class Klassen_DMR_Hauptgefreiter {};
+    class Klassen_DMR_Stabsgefreiter {};
+    class Klassen_DMR_Oberstabsgefreiter {};
+    class Klassen_DMR_Korporal {};
+    class Klassen_DMR_Stabskorporal {};
 };

@@ -20,6 +20,21 @@ private _unit = player;
 private _name = name _unit;
 private _rangnr = 0;
 
+// Arsenal-Cache: nur beim allerersten Loadout bauen. Das Loadout setzt Klasse und Waffenklasse erst nach diesem
+// Aufruf, daher kurz danach. Später baut nur noch das Öffnen (andere Nilia_Klasse) oder "Arsenal neu laden".
+if (isNil "Nilia_Arsenal_Cache") then {
+	[{ if (isNil "Nilia_Arsenal_Cache") then { [] call Nilia_fnc_Arsenal_Bauen; }; }, [], 1] call CBA_fnc_waitAndExecute;
+};
+
+// Portal-Anbindung: Rang_Zahl aus der Arma-DB hat Vorrang (Rang pflegt das Portal, keine Zeile = 0).
+// Nur ohne Datenbank (oder in der Übergangszeit, siehe Nilia_fnc_Arsenal_RangAusDB) gilt der Rang aus dem Namen.
+private _dbRang = [] call Nilia_fnc_Arsenal_RangAusDB;
+if (_dbRang >= 0) exitWith {
+	_unit setVariable ["Nilia_Rang", _dbRang];
+	_unit setVariable ["Nilia_Rang_Debug", nil];
+	systemChat format ["Dein Rang aus dem Portal: %1", _dbRang];
+};
+
 switch (true) do {
 // Sonderfälle aka Pluto ^^
 //case ("Plutokratie" in _name): {systemChat "Hi Pluto!"; _rangnr = 7;};  //SteamID: 76561198242677538
@@ -79,4 +94,5 @@ systemChat format ["Deine Nummer: %1", _unit getVariable "Nilia_Rang"];
 */
 
 _unit setVariable ["Nilia_Rang", _rangnr];
+_unit setVariable ["Nilia_Rang_Debug", nil];
 systemChat format ["Deine Nummer: %1", _rangnr];

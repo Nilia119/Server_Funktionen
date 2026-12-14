@@ -7,12 +7,12 @@ class Nilia_Arsenal_Rang_Kompakt1
     file="\Nilia_Arsenal\functions\Klassen\Kompakt1";
 
     //Name of file minus fn_ prefix. So fn_Arsenal.sqf
-    class Klasse_Kompakt1_None {};
-    class Klasse_Kompakt1_Gefreiter {};
-    class Klasse_Kompakt1_Obergefreiter {};
-    class Klasse_Kompakt1_Hauptgefreiter {};
-    class Klasse_Kompakt1_Stabsgefreiter {};
-    class Klasse_Kompakt1_Oberstabsgefreiter {};
-    class Klasse_Kompakt1_Korporal {};
-    class Klasse_Kompakt1_Stabskorporal {};
+    class Klassen_Kompakt1_None {};
+    class Klassen_Kompakt1_Gefreiter {};
+    class Klassen_Kompakt1_Obergefreiter {};
+    class Klassen_Kompakt1_Hauptgefreiter {};
+    class Klassen_Kompakt1_Stabsgefreiter {};
+    class Klassen_Kompakt1_Oberstabsgefreiter {};
+    class Klassen_Kompakt1_Korporal {};
+    class Klassen_Kompakt1_Stabskorporal {};
 };

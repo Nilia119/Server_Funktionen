@@ -7,12 +7,12 @@ class Nilia_Arsenal_Rang_LAT
     file="\Nilia_Arsenal\functions\Klassen\LAT";
 
     //Name of file minus fn_ prefix. So fn_Arsenal.sqf
-    class Klasse_LAT_None {};
-    class Klasse_LAT_Gefreiter {};
-    class Klasse_LAT_Obergefreiter {};
-    class Klasse_LAT_Hauptgefreiter {};
-    class Klasse_LAT_Stabsgefreiter {};
-    class Klasse_LAT_Oberstabsgefreiter {};
-    class Klasse_LAT_Korporal {};
-    class Klasse_LAT_Stabskorporal {};
+    class Klassen_LAT_None {};
+    class Klassen_LAT_Gefreiter {};
+    class Klassen_LAT_Obergefreiter {};
+    class Klassen_LAT_Hauptgefreiter {};
+    class Klassen_LAT_Stabsgefreiter {};
+    class Klassen_LAT_Oberstabsgefreiter {};
+    class Klassen_LAT_Korporal {};
+    class Klassen_LAT_Stabskorporal {};
 };

@@ -31,6 +31,17 @@ class CfgFunctions {
             class Arsenal_Debug_Klasse {};
             class Arsenal_RK_Debug {};
             class Arsenal_setGlobalRang {};
+            class Arsenal_RangAusDB {};
+
+            // Arsenal-Cache
+            class Arsenal_ClientInit { postInit = 1; };
+            class Arsenal_DBArsenal {};
+            class Arsenal_DBPool {};
+            class Arsenal_Baustein {};
+            class Arsenal_Bausteine {};
+            class Arsenal_Bauen {};
+            class Arsenal_Oeffnen {};
+            class Arsenal_NeuLaden {};
 
         };
         class Nilia_Arsenal_Server_Functions_Klassen {

@@ -8,31 +8,31 @@ class Nilia_Arsenal_Rang_Attire
     //Name of file minus fn_ prefix. So fn_Arsenal.sqf
     //  KLASSEN SPEZIFISCH
 
-    class Klasse_Attire_Ammo {};
-    class Klasse_Attire_DMR {};
-    class Klasse_Attire_ZgFhr {};
-    class Klasse_Attire_GrpFhr {};
+    class Klassen_Attire_Ammo {};
+    class Klassen_Attire_DMR {};
+    class Klassen_Attire_ZgFhr {};
+    class Klassen_Attire_GrpFhr {};
 
     //  Kleidung FÜR MEHRERE KLASSEN
 
-    class Klasse_Attire_UAV {};
-    class Klasse_Attire_Assault {};
-    class Klasse_Attire_Backpacks {};
-    class Klasse_Attire_Assault_Medic {};
-    class Klasse_Attire_Assault_Medic_Camo {};
-    class Klasse_Attire_Civ {};
-    class Klasse_Attire_FieldPack {};
-    class Klasse_Attire_Ghillie {};
-    class Klasse_Attire_Kitbag {};
-    class Klasse_Attire_Kitbag_Medic {};
-    class Klasse_Attire_Kitbag_Medic_Camo {};
-    class Klasse_Attire_Predator {};
-    class Klasse_Attire_TacticalPack {};
-    class Klasse_Attire_Tortilia {};
-    class Klasse_Attire_Tortilia_Medic {};
-    class Klasse_Attire_Tortilia_Medic_Camo {};
-    class Klasse_Attire_Backpacks_Medic {};
-    class Klasse_Attire_Viper {};
-    class Klasse_Attire_ViperL {};
+    class Klassen_Attire_UAV {};
+    class Klassen_Attire_Assault {};
+    class Klassen_Attire_Backpacks {};
+    class Klassen_Attire_Assault_Medic {};
+    class Klassen_Attire_Assault_Medic_Camo {};
+    class Klassen_Attire_Civ {};
+    class Klassen_Attire_FieldPack {};
+    class Klassen_Attire_Ghillie {};
+    class Klassen_Attire_Kitbag {};
+    class Klassen_Attire_Kitbag_Medic {};
+    class Klassen_Attire_Kitbag_Medic_Camo {};
+    class Klassen_Attire_Predator {};
+    class Klassen_Attire_TacticalPack {};
+    class Klassen_Attire_Tortilia {};
+    class Klassen_Attire_Tortilia_Medic {};
+    class Klassen_Attire_Tortilia_Medic_Camo {};
+    class Klassen_Attire_Backpacks_Medic {};
+    class Klassen_Attire_Viper {};
+    class Klassen_Attire_ViperL {};
 
 };

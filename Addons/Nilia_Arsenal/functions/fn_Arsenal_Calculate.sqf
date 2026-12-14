@@ -30,61 +30,11 @@ Hint "Klasse, Rang, Namesitems"
 
 //if (!hasInterface) exitWith {};
 
-params [["_object", objNull, [objNull]]];
+// Portal-Anbindung: Vor dem Öffnen holt der Client beim Server frisch Rang_Zahl und Spieler-Items aus der Arma-DB
+// (Käufe im Punkteshop kommen so auch während der Mission an). Gibt es keine Datenbank, gilt das bisherige Verhalten
+// (Rang aus dem Namen, keine eigenen Items); antwortet der Server nicht binnen 5 Sekunden, der zuletzt bekannte Rang.
 
-//Deklariere Variabeln
-private _unit = player;
-private _klasse = Nilia_Klasse; // Obsolet??
+// Arsenal-Cache: Berechnet wird nur noch bei Klassenwechsel oder "Arsenal neu laden" an der Fahne,
+// siehe Nilia_fnc_Arsenal_Bauen. Diese Funktion bleibt für alte Aufrufe erhalten.
 
-//Deklariere Globale Variabeln
-_unit setVariable ["Nilia_SpielerItems", ["itemMap"]];
-_unit setVariable ["Nilia_RangKlassenItems", ["itemMap"]];
-_unit setVariable ["Nilia_AllgemeineItems", ["itemMap"]];
-
-//Erstelle die Ausrüstung
-
-[_unit] call Nilia_fnc_Arsenal_Playeritems;
-[_unit] call Nilia_fnc_Arsenal_RangundKlasse;
-[_unit] call Nilia_fnc_Arsenal_Basis_Compiled;
-
-/*
-private _playerItems = [_unit] call Nilia_fnc_Arsenal_Playeritems;
-private _RangKlassenItems = [_unit] call Nilia_fnc_Arsenal_RangundKlasse;
-private _AllgemeineItems = call Nilia_fnc_Arsenal_Basis_Compiled;
-private _Admin;
-*/
-/*
-private _ArsenalInhalt = [
-        [_unit] call Nilia_fnc_Arsenal_Playeritems,
-        [_unit] call Nilia_fnc_Arsenal_RangundKlasse,
-        call Nilia_fnc_Arsenal_Basis_Compiled
-];
-*/
-
-private _inhalt = (_unit getVariable ["Nilia_SpielerItems", []]) + (_unit getVariable ["Nilia_RangKlassenItems", []]) + (_unit getVariable ["Nilia_AllgemeineItems", []]) + ["itemWatch"];
-
-//Entferne alle Items aus "Arsenal"
-
-[_unit, true] call ace_arsenal_fnc_removeVirtualItems; // Noch nicht getestet, ob wirklich funktioniert, wechsel der Klassen xD
-
-//Füge Spezifische Items ins Arsenal hinzu
-
-[_unit, _inhalt] call ace_arsenal_fnc_addVirtualItems;
-
-//Öffne Arsenal auf Spieler
-
-[_unit, _unit] call ace_arsenal_fnc_openBox;
-
-//Debug Information!
-systemChat "Arsenal wurde geöffnet und neu berechnet!";
-
-//systemChat format ["ArsenalInhalt: %1", _ArsenalInhalt];
-//systemChat format ["Anzahl: %1 | Inhalt: %2", count _inhalt, _inhalt]; // DEBUG INFO FUNKTIONIERT!
-
-//Leere Variabel
-
-_klasse = nil;
-_playerItems = nil;
-_RangKlassenItems = nil;
-_AllgemeineItems = nil;
-_inhalt = nil;
+[] call Nilia_fnc_Arsenal_Oeffnen;

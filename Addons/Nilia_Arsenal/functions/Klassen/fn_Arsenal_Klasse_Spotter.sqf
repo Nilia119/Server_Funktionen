@@ -19,49 +19,49 @@ params [["_unit", objNull, [objNull]], ["_rang", 0, [0]]];
 
 
 // None
-private _NoneKeine = [] call Nilia_fnc_Klasse_Keine_None;
-private _NoneDMR = [] call Nilia_fnc_Klasse_DMR_None;
-private _NoneItemsSan = [] call Nilia_fnc_Klasse_Items_SanItems;
-private _NoneItemsSniperKlasse = [] call Nilia_fnc_Klasse_Items_Sniper;
-private _NoneItemsDMRKlasse = [] call Nilia_fnc_Klasse_Items_DMR;
-private _NoneItemscTABs = [] call Nilia_fnc_Klasse_Items_cTABs;
-private _NoneItemscTABs1 = [] call Nilia_fnc_Klasse_Items_cTABs1;
-private _NoneItemsLaserDesignator = [] call Nilia_fnc_Klasse_Items_LaserDesignator;
-private _NoneKitbagMC = [] call Nilia_fnc_Klasse_Attire_Kitbag_Medic_Camo;
-private _NoneGhillie = [] call Nilia_fnc_Klasse_Attire_Ghillie;
-private _NoneItemsEH = [] call Nilia_fnc_Klasse_Items_EH;
-private _NoneTortiliaM = [] call Nilia_fnc_Klasse_Attire_Tortilia_Medic;
-private _NoneRF = [] call Nilia_fnc_Klasse_Items_StvGrpFhr;
+private _NoneKeine = "Klassen_Keine_None" call Nilia_fnc_Arsenal_Baustein;
+private _NoneDMR = "Klassen_DMR_None" call Nilia_fnc_Arsenal_Baustein;
+private _NoneItemsSan = "Klassen_Items_SanItems" call Nilia_fnc_Arsenal_Baustein;
+private _NoneItemsSniperKlasse = "Klassen_Items_Sniper" call Nilia_fnc_Arsenal_Baustein;
+private _NoneItemsDMRKlasse = "Klassen_Items_DMR" call Nilia_fnc_Arsenal_Baustein;
+private _NoneItemscTABs = "Klassen_Items_cTABs" call Nilia_fnc_Arsenal_Baustein;
+private _NoneItemscTABs1 = "Klassen_Items_cTABs1" call Nilia_fnc_Arsenal_Baustein;
+private _NoneItemsLaserDesignator = "Klassen_Items_LaserDesignator" call Nilia_fnc_Arsenal_Baustein;
+private _NoneKitbagMC = "Klassen_Attire_Kitbag_Medic_Camo" call Nilia_fnc_Arsenal_Baustein;
+private _NoneGhillie = "Klassen_Attire_Ghillie" call Nilia_fnc_Arsenal_Baustein;
+private _NoneItemsEH = "Klassen_Items_EH" call Nilia_fnc_Arsenal_Baustein;
+private _NoneTortiliaM = "Klassen_Attire_Tortilia_Medic" call Nilia_fnc_Arsenal_Baustein;
+private _NoneRF = "Klassen_Items_StvGrpFhr" call Nilia_fnc_Arsenal_Baustein;
 private _none = _NoneKeine + _NoneDMR + _NoneItemsSan + _NoneItemsSniperKlasse + _NoneItemsDMRKlasse + _NoneItemscTABs + _NoneItemscTABs1 + _NoneItemsLaserDesignator + _NoneKitbagMC + _NoneGhillie + _NoneItemsEH + _NoneTortiliaM + _NoneRF;
 // Gefreiter
-private _GefreiterKeine = [] call Nilia_fnc_Klasse_Keine_Gefreiter;
-private _GefreiterDMR = [] call Nilia_fnc_Klasse_DMR_Gefreiter;
+private _GefreiterKeine = "Klassen_Keine_Gefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _GefreiterDMR = "Klassen_DMR_Gefreiter" call Nilia_fnc_Arsenal_Baustein;
 private _Gefreiter = _GefreiterKeine + _GefreiterDMR + _none;
 // Obergefreiter
-private _ObergefreiterKeine = [] call Nilia_fnc_Klasse_Keine_Obergefreiter;
-private _ObergefreiterDMR = [] call Nilia_fnc_Klasse_DMR_Obergefreiter;
+private _ObergefreiterKeine = "Klassen_Keine_Obergefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _ObergefreiterDMR = "Klassen_DMR_Obergefreiter" call Nilia_fnc_Arsenal_Baustein;
 private _Obergefreiter = _ObergefreiterKeine + _ObergefreiterDMR + _Gefreiter;
 // Hauptgefreiter
-private _HauptgefreiterKeine = [] call Nilia_fnc_Klasse_Keine_Hauptgefreiter;
-private _HauptgefreiterDMR = [] call Nilia_fnc_Klasse_DMR_Hauptgefreiter;
+private _HauptgefreiterKeine = "Klassen_Keine_Hauptgefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _HauptgefreiterDMR = "Klassen_DMR_Hauptgefreiter" call Nilia_fnc_Arsenal_Baustein;
 private _Hauptgefreiter = _HauptgefreiterKeine + _HauptgefreiterDMR + _Obergefreiter;
 // Stabsgefreiter
-private _StabsgefreiterKeine = [] call Nilia_fnc_Klasse_Keine_Stabsgefreiter;
-private _StabsgefreiterDMR = [] call Nilia_fnc_Klasse_DMR_Stabsgefreiter;
-private _StabsgefreiterAssaultMC = [] call Nilia_fnc_Klasse_Attire_Assault_Medic_Camo;
-private _StabsgefreiterMedicBp = [] call Nilia_fnc_Klasse_Attire_Backpacks;
+private _StabsgefreiterKeine = "Klassen_Keine_Stabsgefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _StabsgefreiterDMR = "Klassen_DMR_Stabsgefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _StabsgefreiterAssaultMC = "Klassen_Attire_Assault_Medic_Camo" call Nilia_fnc_Arsenal_Baustein;
+private _StabsgefreiterMedicBp = "Klassen_Attire_Backpacks" call Nilia_fnc_Arsenal_Baustein;
 private _Stabsgefreiter = _StabsgefreiterKeine + _StabsgefreiterDMR + _StabsgefreiterAssaultMC + _StabsgefreiterMedicBp + _Hauptgefreiter;
 // Oberstabsgefreiter
-private _OberstabsgefreiterKeine = [] call Nilia_fnc_Klasse_Keine_Oberstabsgefreiter;
-private _OberstabsgefreiterDMR = [] call Nilia_fnc_Klasse_DMR_Oberstabsgefreiter;
+private _OberstabsgefreiterKeine = "Klassen_Keine_Oberstabsgefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _OberstabsgefreiterDMR = "Klassen_DMR_Oberstabsgefreiter" call Nilia_fnc_Arsenal_Baustein;
 private _Oberstabsgefreiter = _OberstabsgefreiterKeine + _OberstabsgefreiterDMR + _Stabsgefreiter;
 // Korporal
-private _KorporalKeine = [] call Nilia_fnc_Klasse_Keine_Korporal;
-private _KorporalDMR = [] call Nilia_fnc_Klasse_DMR_Korporal;
+private _KorporalKeine = "Klassen_Keine_Korporal" call Nilia_fnc_Arsenal_Baustein;
+private _KorporalDMR = "Klassen_DMR_Korporal" call Nilia_fnc_Arsenal_Baustein;
 private _Korporal = _KorporalKeine + _KorporalDMR + _Oberstabsgefreiter;
 // Stabskorporal
-private _StabskorporalKeine = [] call Nilia_fnc_Klasse_Keine_Stabskorporal;
-private _StabskorporalDMR = [] call Nilia_fnc_Klasse_DMR_Stabskorporal;
+private _StabskorporalKeine = "Klassen_Keine_Stabskorporal" call Nilia_fnc_Arsenal_Baustein;
+private _StabskorporalDMR = "Klassen_DMR_Stabskorporal" call Nilia_fnc_Arsenal_Baustein;
 private _Stabskorporal = _StabskorporalKeine + _StabskorporalDMR + _Korporal;
 
 private _items = [];

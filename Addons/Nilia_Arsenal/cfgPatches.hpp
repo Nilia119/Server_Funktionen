@@ -6,7 +6,8 @@ class cfgPatches {
         units[] = {};
         weapons[]={};
         requiredVersion=0;
-        requiredAddons[] = {"ace_interact_menu",
+        requiredAddons[] = {"cba_main",
+                            "ace_interact_menu",
                             "ace_arsenal"
                             };
         version="1.0";

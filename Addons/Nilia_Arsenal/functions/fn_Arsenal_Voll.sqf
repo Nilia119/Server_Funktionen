@@ -25,8 +25,8 @@ clearItemCargoGlobal _obj;
 clearBackpackCargoGlobal _obj;
 
 
-[ _obj,
-[
+// Grundbestand aus den Content-Dateien; die DB-Items kommen VOR dem einzigen initBox dazu (siehe unten)
+private _items = [
 
         #include "Content\Uniforms.hpp",
         #include "Content\Vests.hpp",
@@ -45,7 +45,22 @@ clearBackpackCargoGlobal _obj;
         #include "Content\Items.hpp",
         #include "Content\BaseItems.hpp"
 
-], true ] call ace_arsenal_fnc_initBox; //true to add arsenal globally
+];
+
+// Nur der Server: fragt beim Spawnen einmal alle Items und Waffen aus der DB ab (alle Waffenklassen, alle Stufen),
+// hängt sie an die Liste und ruft initBox genau einmal global auf (kommt so auch bei allen Clients und JIP an).
+// Kein Aktualisieren danach. Ohne DB nur der Grundbestand.
+if (isServer) then {
+	[_obj, _items] spawn {
+		params ["_obj", "_items"];
+		private _bis = diag_tickTime + 60;
+		waitUntil { uiSleep 0.5; !isNil "Nilia_DB_InitFertig" || { diag_tickTime > _bis } };
+		private _dbItems = [] call Nilia_fnc_DB_VollesArsenal;
+		if (isNull _obj) exitWith {};
+		[ _obj, _items + _dbItems, true ] call ace_arsenal_fnc_initBox; //true to add arsenal globally
+		diag_log format ["[Paul] Volles Arsenal gebaut: %1 DB-Items.", count _dbItems];
+	};
+};
 
 // Aktion für das Spieler Arsenal:
 
