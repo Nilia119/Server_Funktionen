@@ -47,24 +47,20 @@ private _items = [
 
 ];
 
-// DB-Items (alle Waffenklassen, alle Stufen) werden beim Missionsstart einmal vom Server geladen und als
-// Nilia_Arsenal_VollDBItems verteilt. Darauf warten (höchstens 60 s), dann initBox genau einmal mit der vollen Liste.
-[
-	{ !isNil "Nilia_Arsenal_VollDBItems" },
-	{
+// Nur der Server: fragt beim Spawnen einmal alle Items und Waffen aus der DB ab (alle Waffenklassen, alle Stufen),
+// hängt sie an die Liste und ruft initBox genau einmal global auf (kommt so auch bei allen Clients und JIP an).
+// Kein Aktualisieren danach. Ohne DB nur der Grundbestand.
+if (isServer) then {
+	[_obj, _items] spawn {
 		params ["_obj", "_items"];
+		private _bis = diag_tickTime + 60;
+		waitUntil { uiSleep 0.5; !isNil "Nilia_DB_InitFertig" || { diag_tickTime > _bis } };
+		private _dbItems = [] call Nilia_fnc_DB_VollesArsenal;
 		if (isNull _obj) exitWith {};
-		[ _obj, _items + Nilia_Arsenal_VollDBItems, true ] call ace_arsenal_fnc_initBox; //true to add arsenal globally
-	},
-	[_obj, _items],
-	60,
-	{
-		params ["_obj", "_items"];
-		if (isNull _obj) exitWith {};
-		diag_log "[Paul] Volles Arsenal: keine DB-Items erhalten, nur Grundbestand.";
-		[ _obj, _items, true ] call ace_arsenal_fnc_initBox; //true to add arsenal globally
-	}
-] call CBA_fnc_waitUntilAndExecute;
+		[ _obj, _items + _dbItems, true ] call ace_arsenal_fnc_initBox; //true to add arsenal globally
+		diag_log format ["[Paul] Volles Arsenal gebaut: %1 DB-Items.", count _dbItems];
+	};
+};
 
 // Aktion für das Spieler Arsenal:
 

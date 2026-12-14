@@ -14,6 +14,7 @@ class CfgFunctions {
 			class DB_LadeWaffenklassen {};
 			class DB_ArsenalAnfrage {};
 			class DB_ArsenalAntwort {};
+			class DB_VollesArsenal {};
 		};
 
 	};

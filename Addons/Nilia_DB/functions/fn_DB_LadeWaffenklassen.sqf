@@ -12,7 +12,7 @@
 //		Nur auf dem Server, im geplanten Umfeld (spawn).
 //		Beim Zurücksetzen an der Loadout-Fahne (Nilia_fnc_DB_ArsenalAnfrage) wird neu geladen, ohne an alle zu
 //		verteilen: Der anfragende Spieler bekommt die Daten mit der Antwort, die anderen behalten ihren Stand,
-//		das volle Arsenal behält den Stand vom Missionsstart.
+//		das volle Arsenal fragt beim Spawnen selbst ab.
 //
 //	Parameter(s):
 //		0: BOOL - an alle Clients verteilen (Standard true, Missionsstart)
@@ -66,13 +66,9 @@ if (_verteilen) then {
 	missionNamespace setVariable ["Nilia_DB_ArsenalPaare", _paare, true];
 	if (hasInterface) then { [_paare] call Nilia_fnc_Arsenal_DBArsenal; }; // Host: publicVariable-EH greift lokal nicht
 	missionNamespace setVariable ["Nilia_DB_WaffenklassenStand", [_gesamt, _fehler], true];
-	// Volles Arsenal (Nilia_fnc_Arsenal_Voll): alle DB-Items als eine Liste, einmal pro Mission (Cache)
-	private _voll = [];
-	{ { _voll append (_x param [1, []]); } forEach (_x param [1, []]); } forEach _paare;
-	missionNamespace setVariable ["Nilia_Arsenal_VollDBItems", _voll arrayIntersect _voll, true];
 } else {
 	// Nur auf dem Server aktualisieren; der Anfragende bekommt die Paare mit der Antwort.
-	// Das volle Arsenal bleibt bis zum Missionsneustart beim Stand vom Missionsstart (initBox nur einmal)
+	// Das volle Arsenal fragt die DB beim Spawnen selbst ab (Nilia_fnc_DB_VollesArsenal)
 	missionNamespace setVariable ["Nilia_DB_ArsenalPaare", _paare];
 };
 if (_fehler isEqualTo []) then {
