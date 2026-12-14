@@ -58,10 +58,12 @@ if ((_uid regexMatch "^[A-Za-z0-9_]{1,40}$") && { missionNamespace getVariable [
 		};
 	};
 
-	// Spieler-Items: abgelaufene Zeilen löscht das Portal selbst
+	// Spieler-Items. Die Listen-Spalten werden als Text (CAST AS CHAR) und mit ; statt , gelesen: extDB3 hat sie
+	// sonst ohne Anführungszeichen geliefert, parseSimpleArray brach an "Kompakt1,DMR,MG" ab und alle folgenden
+	// Zeilen fehlten. Abgelaufene Zeilen (Gueltig_bis) werden übersprungen.
 	if (_mitItems) then {
 		private _items = [format [
-			"SELECT Klassenname, Alle, COALESCE(Nur_Waffenklassen, ''), COALESCE(Ausser_Waffenklassen, ''), Immer_erlaubt FROM %1Arsenal_Spieler WHERE SteamID = '%2' AND COALESCE(__nc_deleted, 0) = 0 AND COALESCE(Klassenname, '') <> '' AND (Gueltig_bis IS NULL OR Gueltig_bis > NOW())",
+			"SELECT CAST(Klassenname AS CHAR), COALESCE(Alle, 0), CAST(REPLACE(COALESCE(Nur_Waffenklassen, ''), ',', ';') AS CHAR), CAST(REPLACE(COALESCE(Ausser_Waffenklassen, ''), ',', ';') AS CHAR), COALESCE(Immer_erlaubt, 0) FROM %1Arsenal_Spieler WHERE SteamID = '%2' AND COALESCE(__nc_deleted, 0) = 0 AND COALESCE(Klassenname, '') <> '' AND (Gueltig_bis IS NULL OR Gueltig_bis > NOW())",
 			_prefix, _uid
 		]] call Nilia_fnc_DB_Query;
 		if (_items select 0) then {
