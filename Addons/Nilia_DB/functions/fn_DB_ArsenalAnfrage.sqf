@@ -61,7 +61,7 @@ if ((_uid regexMatch "^[A-Za-z0-9_]{1,40}$") && { missionNamespace getVariable [
 	// Spieler-Items: abgelaufene Zeilen löscht das Portal selbst
 	if (_mitItems) then {
 		private _items = [format [
-			"SELECT Klassenname, Alle, COALESCE(Nur_Waffenklassen, ''), COALESCE(Ausser_Waffenklassen, ''), Immer_erlaubt FROM %1Arsenal_Spieler WHERE SteamID = '%2' AND COALESCE(__nc_deleted, 0) = 0 AND COALESCE(Klassenname, '') <> ''",
+			"SELECT Klassenname, Alle, COALESCE(Nur_Waffenklassen, ''), COALESCE(Ausser_Waffenklassen, ''), Immer_erlaubt FROM %1Arsenal_Spieler WHERE SteamID = '%2' AND COALESCE(__nc_deleted, 0) = 0 AND COALESCE(Klassenname, '') <> '' AND (Gueltig_bis IS NULL OR Gueltig_bis > NOW())",
 			_prefix, _uid
 		]] call Nilia_fnc_DB_Query;
 		if (_items select 0) then {

@@ -59,6 +59,7 @@ private _paare = [];
 missionNamespace setVariable ["Nilia_DB_ArsenalPaare", _paare, true];
 if (hasInterface) then { [_paare] call Nilia_fnc_Arsenal_DBArsenal; }; // Host: publicVariable-EH greift lokal nicht
 missionNamespace setVariable ["Nilia_DB_WaffenklassenStand", [_gesamt, _fehler], true];
+[objNull] call Nilia_fnc_Arsenal_VollMitDB; // volle Arsenale um die DB-Items ergänzen
 if (_fehler isEqualTo []) then {
 	diag_log format ["[Paul] Waffenklassen aus der Datenbank geladen: %1 Einträge.", _gesamt];
 } else {

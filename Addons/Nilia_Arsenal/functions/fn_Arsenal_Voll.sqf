@@ -47,6 +47,9 @@ clearBackpackCargoGlobal _obj;
 
 ], true ] call ace_arsenal_fnc_initBox; //true to add arsenal globally
 
+// Items aus den DB-Waffenklassen ergänzen (ohne Spieler-Items)
+[_obj] call Nilia_fnc_Arsenal_VollMitDB;
+
 // Aktion für das Spieler Arsenal:
 
 
