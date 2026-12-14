@@ -54,7 +54,7 @@ _obj addAction ["<t color='#ff0000'>------------------------------", Nilia_fnc_S
 _obj addAction ["Loadout: Jet Pilot", Nilia_fnc_Loadout_Allgemein_JetPilot, _farbe];
 _obj addAction ["Loadout: Helikopter Pilot", Nilia_fnc_Loadout_Allgemein_HeliPilot, _farbe];
 _obj addAction ["Loadout2a: Fahrzeugbesatzung", Nilia_fnc_Loadout_Schutze, _farbe];
-_obj addAction ["<t color='#ff0000'>------------------------------", Nilia_fnc_SetRank, nil, 0.01];
+_obj addAction ["<t color='#ff0000'>------------------------------", Nilia_fnc_SetRank];
 // Arsenal zurücksetzen: immer als letzte Option (niedrigste Priorität)
 _obj addAction ["<t color='#FFB341'>Arsenal zurücksetzen / neu laden (Datenbank)", { [] call Nilia_fnc_Arsenal_NeuLaden; }, nil, 0];
 

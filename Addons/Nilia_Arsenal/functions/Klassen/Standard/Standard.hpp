@@ -7,12 +7,12 @@ class Nilia_Arsenal_Rang_Standard
     file="\Nilia_Arsenal\functions\klassen\Standard";
 
     //Name of file minus fn_ prefix. So fn_Arsenal.sqf
-    class Klasse_Standard_None {};
-    class Klasse_Standard_Gefreiter {};
-    class Klasse_Standard_Obergefreiter {};
-    class Klasse_Standard_Hauptgefreiter {};
-    class Klasse_Standard_Stabsgefreiter {};
-    class Klasse_Standard_Oberstabsgefreiter {};
-    class Klasse_Standard_Korporal {};
-    class Klasse_Standard_Stabskorporal {};
+    class Klassen_Standard_None {};
+    class Klassen_Standard_Gefreiter {};
+    class Klassen_Standard_Obergefreiter {};
+    class Klassen_Standard_Hauptgefreiter {};
+    class Klassen_Standard_Stabsgefreiter {};
+    class Klassen_Standard_Oberstabsgefreiter {};
+    class Klassen_Standard_Korporal {};
+    class Klassen_Standard_Stabskorporal {};
 };

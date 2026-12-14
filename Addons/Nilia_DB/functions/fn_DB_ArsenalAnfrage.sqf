@@ -39,7 +39,7 @@ private _zeilen = [];
 
 // SteamID64 (bzw. _SP_PLAYER_ im Editor) kommt direkt in die Abfrage, daher nur Buchstaben, Ziffern und _
 if ((_uid regexMatch "^[A-Za-z0-9_]{1,40}$") && { missionNamespace getVariable ["Nilia_DB_Bereit", false] }) then {
-	private _prefix = missionNamespace getVariable ["Nilia_DB_Prefix", "EuDef_"];
+	private _prefix = Nilia_DB_Prefix;
 
 	// Rang: keine Zeile = 0. „Gesetzt“ heißt: das Portal hat einen Rang geschrieben oder Rang_Zahl ist nicht 0.
 	private _rang = [format [

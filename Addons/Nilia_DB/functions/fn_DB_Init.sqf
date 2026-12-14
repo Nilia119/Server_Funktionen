@@ -25,9 +25,7 @@ if (hasInterface) then {
 
 if (!isServer) exitWith {};
 
-// Tabellen-Präfix der Arma-DB (NocoDB) und Protokollname, an einer Stelle für alle Nilia_DB-Funktionen
-Nilia_DB_Prefix = "EuDef_";
-Nilia_DB_Protokoll = "SQL_PROTOCOL";
+// Präfix, Datenbank- und Protokollname stehen zentral in Nilia_fnc_DB_Config (fn_DB_Config.sqf)
 Nilia_DB_Bereit = false;
 
 // 1. Prüfen, ob die extDB3-DLL geladen ist
@@ -37,13 +35,13 @@ if !(("extDB3" callExtension "9:VERSION") isEqualTo "") then {
 if (("extDB3" callExtension "9:LOCK_STATUS") isEqualTo "[0]") then {
 
 	// Verbindung zur Datenbank "[Database]" aus der extdb3-conf.ini aufbauen
-	private _resDB = "extDB3" callExtension "9:ADD_DATABASE:Database";
+	private _resDB = "extDB3" callExtension format ["9:ADD_DATABASE:%1", Nilia_DB_Datenbank];
 	if !(_resDB isEqualTo "[1]") then {
 		diag_log format ["[Paul] KRITISCHER FEHLER beim Datenbank-Login: %1", _resDB];
 	};
 
 	// SQL-Protokoll "SQL_PROTOCOL" mit TEXT2 (automatische Strings) hinzufügen
-	private _resProto = "extDB3" callExtension "9:ADD_DATABASE_PROTOCOL:Database:SQL:SQL_PROTOCOL:TEXT2";
+	private _resProto = "extDB3" callExtension format ["9:ADD_DATABASE_PROTOCOL:%1:SQL:%2:TEXT2", Nilia_DB_Datenbank, Nilia_DB_Protokoll];
 	if !(_resProto isEqualTo "[1]") then {
 		diag_log format ["[Paul] KRITISCHER FEHLER beim Laden des Protokolls: %1", _resProto];
 	};

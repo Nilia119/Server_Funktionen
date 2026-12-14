@@ -7,13 +7,13 @@
 //		das Ergebnis gespeichert. Neu eingelesen wird nur über Nilia_fnc_Arsenal_Bausteine.
 //
 //	Parameter(s):
-//		0: STRING - Name ohne Präfix, z. B. "Klasse_Standard_Gefreiter"
+//		0: STRING - Name ohne Präfix, z. B. "Klassen_Standard_Gefreiter"
 //
 //	Returns:
 //		ARRAY - Kopie der Liste
 //
 //	Example:
-//		"Klasse_Attire_Assault" call Nilia_fnc_Arsenal_Baustein;
+//		"Klassen_Attire_Assault" call Nilia_fnc_Arsenal_Baustein;
 //
 params [["_name", "", [""]]];
 

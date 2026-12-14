@@ -22,12 +22,12 @@
 //
 if (!isServer) exitWith { 0 };
 
-private _prefix = missionNamespace getVariable ["Nilia_DB_Prefix", "EuDef_"];
+private _prefix = Nilia_DB_Prefix;
 private _gesamt = 0;
 private _fehler = [];
 private _paare = [];
 
-// Waffenklasse im Script (Nilia_Waffenklasse, Ordner unter Klassen) und Tabelle in der DB (Arsenal_<Tabelle>)
+// Waffenklasse im Script und Tabelle in der DB (Arsenal_<Tabelle>), Liste in Nilia_fnc_DB_Config
 {
 	_x params ["_pool", "_tabelle"];
 	private _sql = format [
@@ -53,18 +53,7 @@ private _paare = [];
 	} else {
 		_fehler pushBack _tabelle;
 	};
-} forEach [
-	["Keine", "Allgemein"],
-	["Standard", "Standard"],
-	["Kompakt1", "Kompakt1"],
-	["Kompakt2", "Kompakt2"],
-	["DMR", "DMR"],
-	["Sniper", "Sniper"],
-	["MG", "MG"],
-	["LAT", "LAT"],
-	["ULG", "ULG"],
-	["PA", "PA"]
-];
+} forEach Nilia_DB_Waffenklassen; // zentral in fn_DB_Config.sqf
 
 // Ein Paket für alle Clients; dort wird daraus die HashMap Nilia_DB_Arsenal (Nilia_fnc_Arsenal_DBArsenal)
 missionNamespace setVariable ["Nilia_DB_ArsenalPaare", _paare, true];

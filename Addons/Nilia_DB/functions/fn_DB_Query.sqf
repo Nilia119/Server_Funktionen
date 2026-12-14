@@ -23,7 +23,7 @@ if (!isServer) exitWith { [false, "Nur auf dem Server"] };
 if !(missionNamespace getVariable ["Nilia_DB_Bereit", false]) exitWith { [false, "Keine Datenbankverbindung"] };
 if (_sql isEqualTo "") exitWith { [false, "Leere Abfrage"] };
 
-private _protokoll = missionNamespace getVariable ["Nilia_DB_Protokoll", "SQL_PROTOCOL"];
+private _protokoll = Nilia_DB_Protokoll;
 private _ergebnis = "";
 
 if (canSuspend) then {

@@ -7,12 +7,12 @@ class Nilia_Arsenal_Rang_ULG
     file="\Nilia_Arsenal\functions\Klassen\ULG";
 
     //Name of file minus fn_ prefix. So fn_Arsenal.sqf
-    class Klasse_ULG_None {};
-    class Klasse_ULG_Gefreiter {};
-    class Klasse_ULG_Obergefreiter {};
-    class Klasse_ULG_Hauptgefreiter {};
-    class Klasse_ULG_Stabsgefreiter {};
-    class Klasse_ULG_Oberstabsgefreiter {};
-    class Klasse_ULG_Korporal {};
-    class Klasse_ULG_Stabskorporal {};
+    class Klassen_ULG_None {};
+    class Klassen_ULG_Gefreiter {};
+    class Klassen_ULG_Obergefreiter {};
+    class Klassen_ULG_Hauptgefreiter {};
+    class Klassen_ULG_Stabsgefreiter {};
+    class Klassen_ULG_Oberstabsgefreiter {};
+    class Klassen_ULG_Korporal {};
+    class Klassen_ULG_Stabskorporal {};
 };

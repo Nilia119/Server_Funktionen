@@ -5,12 +5,12 @@ class Nilia_Arsenal_Rang_Keine
     file="\Nilia_Arsenal\functions\klassen\Keine";
 
     //Name of file minus fn_ prefix. So fn_Arsenal.sqf
-    class Klasse_Keine_None {};
-    class Klasse_Keine_Gefreiter {};
-    class Klasse_Keine_Obergefreiter {};
-    class Klasse_Keine_Hauptgefreiter {};
-    class Klasse_Keine_Stabsgefreiter {};
-    class Klasse_Keine_Oberstabsgefreiter {};
-    class Klasse_Keine_Korporal {};
-    class Klasse_Keine_Stabskorporal {};
+    class Klassen_Keine_None {};
+    class Klassen_Keine_Gefreiter {};
+    class Klassen_Keine_Obergefreiter {};
+    class Klassen_Keine_Hauptgefreiter {};
+    class Klassen_Keine_Stabsgefreiter {};
+    class Klassen_Keine_Oberstabsgefreiter {};
+    class Klassen_Keine_Korporal {};
+    class Klassen_Keine_Stabskorporal {};
 };

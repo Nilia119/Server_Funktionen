@@ -19,43 +19,43 @@ params [["_unit", objNull, [objNull]], ["_rang", 0, [0]]];
 
 
 // None
-private _NoneKeine = "Klasse_Keine_None" call Nilia_fnc_Arsenal_Baustein;
-private _NoneStandard = "Klasse_Standard_None" call Nilia_fnc_Arsenal_Baustein;
-private _NoneUAV = "Klasse_Attire_UAV" call Nilia_fnc_Arsenal_Baustein;
-private _NoneTortilia = "Klasse_Attire_Tortilia" call Nilia_fnc_Arsenal_Baustein;
-private _NoneRadio = "Klasse_Attire_GrpFhr" call Nilia_fnc_Arsenal_Baustein;
-private _NonecTABs = "Klasse_Items_cTABs" call Nilia_fnc_Arsenal_Baustein;
-private _NonecTABs1 = "Klasse_Items_cTABs1" call Nilia_fnc_Arsenal_Baustein;
-private _NoneLaser = "Klasse_Items_LaserDesignator" call Nilia_fnc_Arsenal_Baustein;
-private _NoneRF = "Klasse_Items_StvGrpFhr" call Nilia_fnc_Arsenal_Baustein;
+private _NoneKeine = "Klassen_Keine_None" call Nilia_fnc_Arsenal_Baustein;
+private _NoneStandard = "Klassen_Standard_None" call Nilia_fnc_Arsenal_Baustein;
+private _NoneUAV = "Klassen_Attire_UAV" call Nilia_fnc_Arsenal_Baustein;
+private _NoneTortilia = "Klassen_Attire_Tortilia" call Nilia_fnc_Arsenal_Baustein;
+private _NoneRadio = "Klassen_Attire_GrpFhr" call Nilia_fnc_Arsenal_Baustein;
+private _NonecTABs = "Klassen_Items_cTABs" call Nilia_fnc_Arsenal_Baustein;
+private _NonecTABs1 = "Klassen_Items_cTABs1" call Nilia_fnc_Arsenal_Baustein;
+private _NoneLaser = "Klassen_Items_LaserDesignator" call Nilia_fnc_Arsenal_Baustein;
+private _NoneRF = "Klassen_Items_StvGrpFhr" call Nilia_fnc_Arsenal_Baustein;
 private _none = _NoneKeine + _NoneUAV + _NoneTortilia + _NoneRadio + _NonecTABs + _NonecTABs1 + _NoneLaser + _NoneRF + _NoneStandard;
 // Gefreiter
-private _GefreiterKeine = "Klasse_Keine_Gefreiter" call Nilia_fnc_Arsenal_Baustein;
-private _GefreiterStandard = "Klasse_Standard_Gefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _GefreiterKeine = "Klassen_Keine_Gefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _GefreiterStandard = "Klassen_Standard_Gefreiter" call Nilia_fnc_Arsenal_Baustein;
 private _Gefreiter = _GefreiterKeine + _GefreiterStandard + _none;
 // Obergefreiter
-private _ObergefreiterKeine = "Klasse_Keine_Obergefreiter" call Nilia_fnc_Arsenal_Baustein;
-private _ObergefreiterStandard = "Klasse_Standard_Obergefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _ObergefreiterKeine = "Klassen_Keine_Obergefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _ObergefreiterStandard = "Klassen_Standard_Obergefreiter" call Nilia_fnc_Arsenal_Baustein;
 private _Obergefreiter = _ObergefreiterKeine + _ObergefreiterStandard + _Gefreiter;
 // Hauptgefreiter
-private _HauptgefreiterKeine = "Klasse_Keine_Hauptgefreiter" call Nilia_fnc_Arsenal_Baustein;
-private _HauptgefreiterStandard = "Klasse_Standard_Hauptgefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _HauptgefreiterKeine = "Klassen_Keine_Hauptgefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _HauptgefreiterStandard = "Klassen_Standard_Hauptgefreiter" call Nilia_fnc_Arsenal_Baustein;
 private _Hauptgefreiter = _HauptgefreiterKeine + _HauptgefreiterStandard + _Obergefreiter;
 // Stabsgefreiter
-private _StabsgefreiterKeine = "Klasse_Keine_Stabsgefreiter" call Nilia_fnc_Arsenal_Baustein;
-private _StabsgefreiterStandard = "Klasse_Standard_Stabsgefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _StabsgefreiterKeine = "Klassen_Keine_Stabsgefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _StabsgefreiterStandard = "Klassen_Standard_Stabsgefreiter" call Nilia_fnc_Arsenal_Baustein;
 private _Stabsgefreiter = _StabsgefreiterKeine + _StabsgefreiterStandard + _Hauptgefreiter;
 // Oberstabsgefreiter
-private _OberstabsgefreiterKeine = "Klasse_Keine_Oberstabsgefreiter" call Nilia_fnc_Arsenal_Baustein;
-private _OberstabsgefreiterStandard = "Klasse_Standard_Oberstabsgefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _OberstabsgefreiterKeine = "Klassen_Keine_Oberstabsgefreiter" call Nilia_fnc_Arsenal_Baustein;
+private _OberstabsgefreiterStandard = "Klassen_Standard_Oberstabsgefreiter" call Nilia_fnc_Arsenal_Baustein;
 private _Oberstabsgefreiter = _OberstabsgefreiterKeine + _OberstabsgefreiterStandard + _Stabsgefreiter;
 // Korporal
-private _KorporalKeine = "Klasse_Keine_Korporal" call Nilia_fnc_Arsenal_Baustein;
-private _KorporalStandard = "Klasse_Standard_Korporal" call Nilia_fnc_Arsenal_Baustein;
+private _KorporalKeine = "Klassen_Keine_Korporal" call Nilia_fnc_Arsenal_Baustein;
+private _KorporalStandard = "Klassen_Standard_Korporal" call Nilia_fnc_Arsenal_Baustein;
 private _Korporal = _KorporalKeine + _KorporalStandard + _Oberstabsgefreiter;
 // Stabskorporal
-private _StabskorporalKeine = "Klasse_Keine_Stabskorporal" call Nilia_fnc_Arsenal_Baustein;
-private _StabskorporalStandard = "Klasse_Standard_Stabskorporal" call Nilia_fnc_Arsenal_Baustein;
+private _StabskorporalKeine = "Klassen_Keine_Stabskorporal" call Nilia_fnc_Arsenal_Baustein;
+private _StabskorporalStandard = "Klassen_Standard_Stabskorporal" call Nilia_fnc_Arsenal_Baustein;
 private _Stabskorporal = _StabskorporalKeine + _StabskorporalStandard + _Korporal;
 
 private _items = [];

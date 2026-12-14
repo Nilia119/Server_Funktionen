@@ -7,12 +7,12 @@ class Nilia_Arsenal_Rang_Sniper
     file="\Nilia_Arsenal\functions\Klassen\Sniper";
 
     //Name of file minus fn_ prefix. So fn_Arsenal.sqf
-    class Klasse_Sniper_None {};
-    class Klasse_Sniper_Gefreiter {};
-    class Klasse_Sniper_Obergefreiter {};
-    class Klasse_Sniper_Hauptgefreiter {};
-    class Klasse_Sniper_Stabsgefreiter {};
-    class Klasse_Sniper_Oberstabsgefreiter {};
-    class Klasse_Sniper_Korporal {};
-    class Klasse_Sniper_Stabskorporal {};
+    class Klassen_Sniper_None {};
+    class Klassen_Sniper_Gefreiter {};
+    class Klassen_Sniper_Obergefreiter {};
+    class Klassen_Sniper_Hauptgefreiter {};
+    class Klassen_Sniper_Stabsgefreiter {};
+    class Klassen_Sniper_Oberstabsgefreiter {};
+    class Klassen_Sniper_Korporal {};
+    class Klassen_Sniper_Stabskorporal {};
 };

@@ -13,6 +13,12 @@ gekauft) ebenfalls aus der DB. Ohne Datenbank läuft alles wie bisher.
 4. Wer eine `CfgRemoteExec`-Whitelist in der Mission nutzt: `Nilia_fnc_DB_ArsenalAnfrage` (Client → Server) und
    `Nilia_fnc_DB_ArsenalAntwort` (Server → Client) freigeben.
 
+## Einstellungen
+
+Alles Datenbank-Spezifische steht zentral in `Addons/Nilia_DB/functions/fn_DB_Config.sqf` (läuft als preInit):
+`Nilia_DB_Prefix` (Tabellen-Präfix, aktuell `EuDef_`), `Nilia_DB_Datenbank` (Abschnitt in der `extdb3-conf.ini`),
+`Nilia_DB_Protokoll` und `Nilia_DB_Waffenklassen` (welche Waffenklasse aus welcher Tabelle `<Präfix>Arsenal_<Tabelle>` kommt).
+
 ## Ablauf
 
 | Wann | Wer | Was |
@@ -22,7 +28,7 @@ gekauft) ebenfalls aus der DB. Ohne Datenbank läuft alles wie bisher.
 | Arsenal neu laden | Client → Server | Rang und Spieler-Items frisch lesen, Bausteine und Arsenal neu bauen (siehe Arsenal-Cache). |
 | Verbinden | Server | Nutzertabelle wie bisher: nur `Name` und `Letzter_Login`; neue Zeilen per `INSERT IGNORE`. Rang und Rang_Zahl schreibt nur das Portal. |
 
-Die Stufen-Dateien `Klassen/<Waffenklasse>/fn_Klasse_<Waffenklasse>_<Stufe>.sqf` liefern jetzt den DB-Stand und nur ohne
+Die Stufen-Dateien `Klassen/<Waffenklasse>/fn_Klassen_<Waffenklasse>_<Stufe>.sqf` liefern jetzt den DB-Stand und nur ohne
 Datenbank ihre eingebaute Liste. Die Klassen-Funktionen (`fn_Arsenal_Klasse_*.sqf`) zählen die Stufen weiter selbst zusammen,
 Items, Kleidung, Basis-Items und Missions-Items (`Nilia_MNS_<Waffenklasse>`) bleiben im SQF.
 
