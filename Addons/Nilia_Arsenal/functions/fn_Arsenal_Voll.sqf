@@ -25,8 +25,8 @@ clearItemCargoGlobal _obj;
 clearBackpackCargoGlobal _obj;
 
 
-[ _obj,
-[
+// Grundbestand aus den Content-Dateien; die DB-Items kommen VOR dem einzigen initBox dazu (siehe unten)
+private _items = [
 
         #include "Content\Uniforms.hpp",
         #include "Content\Vests.hpp",
@@ -45,10 +45,26 @@ clearBackpackCargoGlobal _obj;
         #include "Content\Items.hpp",
         #include "Content\BaseItems.hpp"
 
-], true ] call ace_arsenal_fnc_initBox; //true to add arsenal globally
+];
 
-// Items aus den DB-Waffenklassen: der Server ergänzt sie, sobald sie geladen sind (Nilia_fnc_Arsenal_VollMitDB)
-[_obj] call Nilia_fnc_Arsenal_VollMitDB;
+// DB-Items (alle Waffenklassen, alle Stufen) werden beim Missionsstart einmal vom Server geladen und als
+// Nilia_Arsenal_VollDBItems verteilt. Darauf warten (höchstens 60 s), dann initBox genau einmal mit der vollen Liste.
+[
+	{ !isNil "Nilia_Arsenal_VollDBItems" },
+	{
+		params ["_obj", "_items"];
+		if (isNull _obj) exitWith {};
+		[ _obj, _items + Nilia_Arsenal_VollDBItems, true ] call ace_arsenal_fnc_initBox; //true to add arsenal globally
+	},
+	[_obj, _items],
+	60,
+	{
+		params ["_obj", "_items"];
+		if (isNull _obj) exitWith {};
+		diag_log "[Paul] Volles Arsenal: keine DB-Items erhalten, nur Grundbestand.";
+		[ _obj, _items, true ] call ace_arsenal_fnc_initBox; //true to add arsenal globally
+	}
+] call CBA_fnc_waitUntilAndExecute;
 
 // Aktion für das Spieler Arsenal:
 

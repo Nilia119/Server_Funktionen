@@ -42,7 +42,6 @@ class CfgFunctions {
             class Arsenal_Bauen {};
             class Arsenal_Oeffnen {};
             class Arsenal_NeuLaden {};
-            class Arsenal_VollMitDB {};
 
         };
         class Nilia_Arsenal_Server_Functions_Klassen {

@@ -62,6 +62,9 @@ if (("extDB3" callExtension "9:LOCK_STATUS") isEqualTo "[0]") then {
 // 2b. Waffenklassen aus dem Portal laden (Portal › Adminpanel › Missionen › Arsenal), gehen an alle Clients
 if (Nilia_DB_Bereit) then {
 	[] spawn Nilia_fnc_DB_LadeWaffenklassen;
+} else {
+	// Ohne DB: volles Arsenal nicht warten lassen (Nilia_fnc_Arsenal_Voll)
+	missionNamespace setVariable ["Nilia_Arsenal_VollDBItems", [], true];
 };
 
 // 3. EventHandler für verbindende Spieler im Multiplayer
